@@ -17,6 +17,7 @@ cd "$(dirname "$0")/.."
 # what pre-push and CI do; run it once on a fresh clone. With no arguments,
 # sync and lint the whole documented set.
 if [ "$#" -eq 0 ]; then
+  ./scripts/test-vale-pins.sh
   set -- README.md CONTRIBUTING.md CLAUDE.md SECURITY.md
   sync=1
 else

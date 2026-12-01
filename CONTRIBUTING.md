@@ -26,6 +26,10 @@ touches Markdown fails with `style 'Google' does not exist`. Whole-tree checks
 (`actionlint`, the full Vale and LanguageTool runs, the tests) run at
 `pre-push`, and in CI.
 
+`.vale.ini` pins each Vale package to a
+release URL, so bump them by hand; `scripts/lint-vale.sh` fails on an
+unpinned one.
+
 This repo pulls hush-hush's OpenAPI spec in as a git submodule. Clone with
 `git clone --recurse-submodules`, or run `git submodule update --init` after
 a plain clone.
