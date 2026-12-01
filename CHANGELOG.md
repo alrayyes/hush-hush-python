@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.33](https://github.com/alrayyes/hush-hush-python/compare/v4.1.32...v4.1.33) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the python-dependencies group across 1 directory with 2 updates ([#298](https://github.com/alrayyes/hush-hush-python/issues/298)) ([5bae0ca](https://github.com/alrayyes/hush-hush-python/commit/5bae0ca7c9d33f85bac63e5b992cd864271960c1))
+
 ## [4.1.32](https://github.com/alrayyes/hush-hush-python/compare/v4.1.31...v4.1.32) (2026-11-16)
 
 
