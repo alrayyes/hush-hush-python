@@ -30,6 +30,7 @@ from .object_metadata import ObjectMetadata
 from .owner_identity import OwnerIdentity
 from .patch_object_request import PatchObjectRequest
 from .query_audit_log_order import QueryAuditLogOrder
+from .query_audit_log_sort import QueryAuditLogSort
 from .ready import Ready
 from .ready_status import ReadyStatus
 from .registration_finish_request import RegistrationFinishRequest
@@ -74,6 +75,7 @@ __all__ = (
     "OwnerIdentity",
     "PatchObjectRequest",
     "QueryAuditLogOrder",
+    "QueryAuditLogSort",
     "Ready",
     "ReadyStatus",
     "RegistrationFinishRequest",
