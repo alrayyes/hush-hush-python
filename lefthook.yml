@@ -35,8 +35,8 @@ pre-commit:
 
     - name: vale
       glob: "*.md"
-      # Given files, the script lints just those and fetches nothing. A bare
-      # run (pre-push, CI) syncs the style packages first.
+      # Given files, the script lints just those. A bare run (pre-push, CI)
+      # lints the whole documented set, from the same image.
       run: ./scripts/lint-vale.sh {staged_files}
 
     # No actionlint here. It reads every workflow rather than the staged ones,
@@ -67,7 +67,10 @@ pre-push:
       run: uvx pyproject-fmt@2.29.3 --keep-full-version --check pyproject.toml
 
     - name: actionlint
-      run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+      run: ./scripts/hook-tool.sh actionlint
+
+    - name: hook-tool
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/vale.sh scripts/lint-vale.sh scripts/lint-ltex.sh
 
     - name: prettier
       run: bun run format:check
