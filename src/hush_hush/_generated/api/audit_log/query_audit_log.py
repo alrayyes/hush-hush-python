@@ -11,6 +11,7 @@ from ...client import AuthenticatedClient, Client
 from ...models.audit_log_entry import AuditLogEntry
 from ...models.error import Error
 from ...models.query_audit_log_order import QueryAuditLogOrder
+from ...models.query_audit_log_sort import QueryAuditLogSort
 from ...types import UNSET, Response, Unset
 
 
@@ -23,7 +24,9 @@ def _get_kwargs(
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
     before: int | Unset = UNSET,
+    sort: QueryAuditLogSort | Unset = UNSET,
     order: QueryAuditLogOrder | Unset = QueryAuditLogOrder.ASC,
+    cursor: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> dict[str, Any]:
 
@@ -49,11 +52,19 @@ def _get_kwargs(
 
     params["before"] = before
 
+    json_sort: str | Unset = UNSET
+    if not isinstance(sort, Unset):
+        json_sort = sort.value
+
+    params["sort"] = json_sort
+
     json_order: str | Unset = UNSET
     if not isinstance(order, Unset):
         json_order = order.value
 
     params["order"] = json_order
+
+    params["cursor"] = cursor
 
     params["limit"] = limit
 
@@ -118,7 +129,9 @@ def sync_detailed(
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
     before: int | Unset = UNSET,
+    sort: QueryAuditLogSort | Unset = UNSET,
     order: QueryAuditLogOrder | Unset = QueryAuditLogOrder.ASC,
+    cursor: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> Response[Error | list[AuditLogEntry]]:
     """Query the audit log
@@ -143,7 +156,9 @@ def sync_detailed(
         to (datetime.datetime | Unset):
         after (int | Unset):
         before (int | Unset):
+        sort (QueryAuditLogSort | Unset):
         order (QueryAuditLogOrder | Unset):  Default: QueryAuditLogOrder.ASC.
+        cursor (int | Unset):
         limit (int | Unset):  Default: 50.
 
     Raises:
@@ -162,7 +177,9 @@ def sync_detailed(
         to=to,
         after=after,
         before=before,
+        sort=sort,
         order=order,
+        cursor=cursor,
         limit=limit,
     )
 
@@ -183,7 +200,9 @@ def sync(
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
     before: int | Unset = UNSET,
+    sort: QueryAuditLogSort | Unset = UNSET,
     order: QueryAuditLogOrder | Unset = QueryAuditLogOrder.ASC,
+    cursor: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> Error | list[AuditLogEntry] | None:
     """Query the audit log
@@ -208,7 +227,9 @@ def sync(
         to (datetime.datetime | Unset):
         after (int | Unset):
         before (int | Unset):
+        sort (QueryAuditLogSort | Unset):
         order (QueryAuditLogOrder | Unset):  Default: QueryAuditLogOrder.ASC.
+        cursor (int | Unset):
         limit (int | Unset):  Default: 50.
 
     Raises:
@@ -228,7 +249,9 @@ def sync(
         to=to,
         after=after,
         before=before,
+        sort=sort,
         order=order,
+        cursor=cursor,
         limit=limit,
     ).parsed
 
@@ -243,7 +266,9 @@ async def asyncio_detailed(
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
     before: int | Unset = UNSET,
+    sort: QueryAuditLogSort | Unset = UNSET,
     order: QueryAuditLogOrder | Unset = QueryAuditLogOrder.ASC,
+    cursor: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> Response[Error | list[AuditLogEntry]]:
     """Query the audit log
@@ -268,7 +293,9 @@ async def asyncio_detailed(
         to (datetime.datetime | Unset):
         after (int | Unset):
         before (int | Unset):
+        sort (QueryAuditLogSort | Unset):
         order (QueryAuditLogOrder | Unset):  Default: QueryAuditLogOrder.ASC.
+        cursor (int | Unset):
         limit (int | Unset):  Default: 50.
 
     Raises:
@@ -287,7 +314,9 @@ async def asyncio_detailed(
         to=to,
         after=after,
         before=before,
+        sort=sort,
         order=order,
+        cursor=cursor,
         limit=limit,
     )
 
@@ -306,7 +335,9 @@ async def asyncio(
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
     before: int | Unset = UNSET,
+    sort: QueryAuditLogSort | Unset = UNSET,
     order: QueryAuditLogOrder | Unset = QueryAuditLogOrder.ASC,
+    cursor: int | Unset = UNSET,
     limit: int | Unset = 50,
 ) -> Error | list[AuditLogEntry] | None:
     """Query the audit log
@@ -331,7 +362,9 @@ async def asyncio(
         to (datetime.datetime | Unset):
         after (int | Unset):
         before (int | Unset):
+        sort (QueryAuditLogSort | Unset):
         order (QueryAuditLogOrder | Unset):  Default: QueryAuditLogOrder.ASC.
+        cursor (int | Unset):
         limit (int | Unset):  Default: 50.
 
     Raises:
@@ -352,7 +385,9 @@ async def asyncio(
             to=to,
             after=after,
             before=before,
+            sort=sort,
             order=order,
+            cursor=cursor,
             limit=limit,
         )
     ).parsed
