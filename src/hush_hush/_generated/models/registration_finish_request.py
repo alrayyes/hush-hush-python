@@ -32,9 +32,9 @@ class RegistrationFinishRequest:
             never generates, verifies, or unwraps this value, only stores
             it.
         public_key (str | Unset): The escrowed writer identity's age recipient string, sent
-            only on the account's first-ever registration - a repeat
-            registration resending this is a no-op against the identity
-            already recorded, never an overwrite.
+            only on the account's first-ever registration. Resending the
+            recorded one changes nothing; sending another refuses the
+            registration with a 409, never an overwrite.
         recovery_wrapped_identity (str | Unset): The escrowed writer identity's private key, wrapped
             client-side with a key derived from the one-time break-glass
             recovery phrase, sent only on the account's first-ever
