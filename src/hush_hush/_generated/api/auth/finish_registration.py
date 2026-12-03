@@ -82,7 +82,8 @@ def sync_detailed(
      Verifies the browser's attestation response and stores the new
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
-    it. Issues a new session either way.
+    it. A caller without a valid session gets a new one; a signed-in
+    caller keeps theirs.
 
     Args:
         body (RegistrationFinishRequest):
@@ -116,7 +117,8 @@ def sync(
      Verifies the browser's attestation response and stores the new
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
-    it. Issues a new session either way.
+    it. A caller without a valid session gets a new one; a signed-in
+    caller keeps theirs.
 
     Args:
         body (RegistrationFinishRequest):
@@ -145,7 +147,8 @@ async def asyncio_detailed(
      Verifies the browser's attestation response and stores the new
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
-    it. Issues a new session either way.
+    it. A caller without a valid session gets a new one; a signed-in
+    caller keeps theirs.
 
     Args:
         body (RegistrationFinishRequest):
@@ -177,7 +180,8 @@ async def asyncio(
      Verifies the browser's attestation response and stores the new
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
-    it. Issues a new session either way.
+    it. A caller without a valid session gets a new one; a signed-in
+    caller keeps theirs.
 
     Args:
         body (RegistrationFinishRequest):
