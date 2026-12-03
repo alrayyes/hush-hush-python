@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.40](https://github.com/alrayyes/hush-hush-python/compare/v4.1.39...v4.1.40) (2026-12-03)
+
+
+### Bug Fixes
+
+* regenerate client from updated hush-hush spec ([#337](https://github.com/alrayyes/hush-hush-python/issues/337)) ([d18dc25](https://github.com/alrayyes/hush-hush-python/commit/d18dc25f38088a75f1652af3e0e31b29b82a2634))
+
 ## [4.1.39](https://github.com/alrayyes/hush-hush-python/compare/v4.1.38...v4.1.39) (2026-12-03)
 
 

@@ -50,6 +50,11 @@ def _parse_response(
 
         return response_401
 
+    if response.status_code == 409:
+        response_409 = Error.from_dict(response.json())
+
+        return response_409
+
     if response.status_code == 413:
         response_413 = Error.from_dict(response.json())
 
@@ -83,7 +88,8 @@ def sync_detailed(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs.
+    caller keeps theirs. The escrowed identity is written once: a
+    request that sends a different one is refused whole.
 
     Args:
         body (RegistrationFinishRequest):
@@ -118,7 +124,8 @@ def sync(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs.
+    caller keeps theirs. The escrowed identity is written once: a
+    request that sends a different one is refused whole.
 
     Args:
         body (RegistrationFinishRequest):
@@ -148,7 +155,8 @@ async def asyncio_detailed(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs.
+    caller keeps theirs. The escrowed identity is written once: a
+    request that sends a different one is refused whole.
 
     Args:
         body (RegistrationFinishRequest):
@@ -181,7 +189,8 @@ async def asyncio(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs.
+    caller keeps theirs. The escrowed identity is written once: a
+    request that sends a different one is refused whole.
 
     Args:
         body (RegistrationFinishRequest):
