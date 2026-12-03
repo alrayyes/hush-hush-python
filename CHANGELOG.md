@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.38](https://github.com/alrayyes/hush-hush-python/compare/v4.1.37...v4.1.38) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump msgpack to 1.2.4 ([#325](https://github.com/alrayyes/hush-hush-python/issues/325)) ([adc320e](https://github.com/alrayyes/hush-hush-python/commit/adc320e117775cca5bf50cddc7b3fe8d2cc5e693)), closes [#324](https://github.com/alrayyes/hush-hush-python/issues/324)
+
 ## [4.1.37](https://github.com/alrayyes/hush-hush-python/compare/v4.1.36...v4.1.37) (2026-12-02)
 
 
