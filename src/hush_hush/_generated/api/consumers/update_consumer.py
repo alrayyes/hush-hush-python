@@ -118,8 +118,9 @@ def sync_detailed(
     public key on the (possibly just-renamed) consumer, upserting a
     directory entry for it even if it had none before - unlike a bare
     rename, this never 404s on an unrecognized name. It must be a valid
-    age X25519 recipient (`age1...`); anything else, a private key
-    included, is a 400 and nothing in the request is applied. Sending both
+    age recipient, X25519 (`age1...`) or post-quantum hybrid
+    (`age1pq1...`); anything else, a private key included, is a 400 and nothing in the request is
+    applied. Sending both
     fields in the same call renames first, then sets the key on the
     resulting name, in one step: if the key can't be written, the rename
     isn't applied either.
@@ -185,8 +186,9 @@ def sync(
     public key on the (possibly just-renamed) consumer, upserting a
     directory entry for it even if it had none before - unlike a bare
     rename, this never 404s on an unrecognized name. It must be a valid
-    age X25519 recipient (`age1...`); anything else, a private key
-    included, is a 400 and nothing in the request is applied. Sending both
+    age recipient, X25519 (`age1...`) or post-quantum hybrid
+    (`age1pq1...`); anything else, a private key included, is a 400 and nothing in the request is
+    applied. Sending both
     fields in the same call renames first, then sets the key on the
     resulting name, in one step: if the key can't be written, the rename
     isn't applied either.
@@ -247,8 +249,9 @@ async def asyncio_detailed(
     public key on the (possibly just-renamed) consumer, upserting a
     directory entry for it even if it had none before - unlike a bare
     rename, this never 404s on an unrecognized name. It must be a valid
-    age X25519 recipient (`age1...`); anything else, a private key
-    included, is a 400 and nothing in the request is applied. Sending both
+    age recipient, X25519 (`age1...`) or post-quantum hybrid
+    (`age1pq1...`); anything else, a private key included, is a 400 and nothing in the request is
+    applied. Sending both
     fields in the same call renames first, then sets the key on the
     resulting name, in one step: if the key can't be written, the rename
     isn't applied either.
@@ -312,8 +315,9 @@ async def asyncio(
     public key on the (possibly just-renamed) consumer, upserting a
     directory entry for it even if it had none before - unlike a bare
     rename, this never 404s on an unrecognized name. It must be a valid
-    age X25519 recipient (`age1...`); anything else, a private key
-    included, is a 400 and nothing in the request is applied. Sending both
+    age recipient, X25519 (`age1...`) or post-quantum hybrid
+    (`age1pq1...`); anything else, a private key included, is a 400 and nothing in the request is
+    applied. Sending both
     fields in the same call renames first, then sets the key on the
     resulting name, in one step: if the key can't be written, the rename
     isn't applied either.
