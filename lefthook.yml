@@ -22,9 +22,9 @@ pre-commit:
       run: uv run ruff check --fix --force-exclude {staged_files}
       stage_fixed: true
 
-    - name: prettier
+    - name: biome
       glob: "*.{md,yml,yaml}"
-      run: bunx prettier --write {staged_files}
+      run: bunx biome format --write {staged_files}
       stage_fixed: true
 
     - name: markdownlint
@@ -72,7 +72,7 @@ pre-push:
     - name: hook-tool
       run: ./scripts/test-hook-tool.sh && ./scripts/test-secret-scan.sh && ./scripts/test-lint-commits.sh && ./scripts/test-spec-change.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/lint-commits.sh scripts/test-lint-commits.sh scripts/test-hook-tool.sh scripts/test-secret-scan.sh scripts/vale.sh scripts/lint-vale.sh scripts/lint-ltex.sh scripts/spec-change.sh scripts/test-spec-change.sh
 
-    - name: prettier
+    - name: biome
       run: bun run format:check
 
     - name: markdownlint

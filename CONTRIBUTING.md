@@ -5,7 +5,7 @@
 - **Python 3.11 or newer**, and **[uv](https://docs.astral.sh/uv/)** — the
   package manager this repo uses (not Poetry or pip directly).
 - **[bun](https://bun.sh)** for the tooling that isn't Python — commitlint,
-  Prettier, markdownlint, and the [lefthook](https://lefthook.dev) that runs
+  Biome, markdownlint, and the [lefthook](https://lefthook.dev) that runs
   the git hooks. There's a `package.json`, but nothing here is JavaScript; it
   exists only so those tools resolve and stay pinned.
 
@@ -42,7 +42,7 @@ uv run ruff check .
 uv run pytest                # unit tests only; contract/pact need extra setup, see ci.yml
 ./scripts/generate.sh        # regenerate src/hush_hush/_generated from the pinned spec
 
-bun run format:check         # prettier --check, add --write to fix
+bun run format:check         # biome format, add --write to fix
 bun run lint:md
 ```
 
