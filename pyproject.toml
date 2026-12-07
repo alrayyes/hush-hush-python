@@ -17,7 +17,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
 ]
-dependencies = [ "httpx2==2.16.2" ]
+dependencies = [ "httpx2==2.17.1" ]
 urls.Homepage = "https://github.com/alrayyes/hush-hush-python"
 urls.Repository = "https://github.com/alrayyes/hush-hush-python"
 
