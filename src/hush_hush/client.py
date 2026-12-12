@@ -65,15 +65,17 @@ def _raise_for_status(response: httpx2.Response, ok_status: int) -> None:
 class Client:
     """Synchronous hush-hush client.
 
-    A single instance handles both read and write calls. hush-hush requires
-    the credential for writes (create/update/delete), get and the audit log;
-    used-by and health work without one.
+    A single instance handles both read and write calls. Writes
+    (create/update/delete) and the audit log need a write token. Get needs a
+    write token or a consumer read token for a consumer in the object's
+    used_by. used-by and health work without a credential.
 
     Args:
         base_url: Base URL of the hush-hush instance to call, e.g.
             `"https://hush-hush.example.com"`.
-        api_key: Bearer credential for write operations. Falls back to the
-            `HUSH_HUSH_API_KEY` environment variable when not given.
+        api_key: Bearer credential, a write token or a consumer read token.
+            Falls back to the `HUSH_HUSH_API_KEY` environment variable when
+            not given.
         timeout: Per-request timeout, in seconds.
         max_retries: How many times a request is retried after a network
             failure or a 5xx/429 response before the error is raised to the
@@ -161,7 +163,8 @@ class Client:
     def get_object(self, slug: str, *, caller: str | None = None) -> bytes:
         """Fetches an object's sealed ciphertext exactly as stored — this
         SDK never decrypts it, the same as the server.
-        Needs a credential.
+        Needs a write token, or a consumer read token for a consumer in the
+        object's used_by.
 
         Args:
             slug: The object's slug.
