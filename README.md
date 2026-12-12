@@ -32,17 +32,17 @@ client.create_object("my-first-secret", b"already-sealed-ciphertext")
 value = client.get_object("my-first-secret")
 print(f"got {len(value)} bytes of sealed ciphertext")
 
-# The audit log records every read and write; querying it needs no
-# credential either. Entries come oldest first; pass order="desc" for
+# The audit log records every read and write; querying it needs the API
+# key, like a write does. Entries come oldest first; pass order="desc" for
 # newest first.
 for entry in client.query_audit_log(order="desc"):
     print(entry.action, entry.object_id, entry.timestamp)
 ```
 
 `AsyncClient` offers the same methods (`await client.get_object(...)`) for
-async code. The API key is only required for write operations
-(create/update/delete); reads (get, used-by, audit-log query) work without
-one. `caller`, accepted by most methods, is optional. See the
+async code. The API key is required for write operations
+(create/update/delete) and for reading the audit log; get and used-by work
+without one. `caller`, accepted by most methods, is optional. See the
 [full API reference](https://alrayyes.github.io/hush-hush-python/) for
 everything else. The latest green run's test and coverage reports are at
 <https://apis.ryankes.eu/hush-hush-python/reports/>.

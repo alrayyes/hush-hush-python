@@ -257,8 +257,8 @@ class Client:
         order: Literal["asc", "desc"] = "asc",
     ) -> list[AuditLogEntry]:
         """Queries the audit log — every create, read, update, and delete
-        call is recorded here. Needs no credential. Filters combine with
-        AND when more than one is given.
+        call is recorded here. Needs a write token (``api_key``). Filters
+        combine with AND when more than one is given.
 
         hush-hush's `/audit-log` endpoint has no pagination parameters, so
         this always returns the full matching result set as a single list,
