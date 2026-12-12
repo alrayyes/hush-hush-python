@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.2](https://github.com/alrayyes/hush-hush-python/compare/v5.0.1...v5.0.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* let callers read the audit log past the first page ([#354](https://github.com/alrayyes/hush-hush-python/issues/354)) ([65af35e](https://github.com/alrayyes/hush-hush-python/commit/65af35e2dfc4699556b9f290961347bb0d34a718))
+
 ## [5.0.1](https://github.com/alrayyes/hush-hush-python/compare/v5.0.0...v5.0.1) (2026-12-12)
 
 
