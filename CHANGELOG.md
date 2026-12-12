@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.0.1](https://github.com/alrayyes/hush-hush-python/compare/v5.0.0...v5.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump filelock from 4.2.1 to 4.3.0 ([#344](https://github.com/alrayyes/hush-hush-python/issues/344)) ([d5b1c24](https://github.com/alrayyes/hush-hush-python/commit/d5b1c24b5798e6f2ba26c9a3e1cefb26a4d5a943))
+* **deps:** bump httpx2 ([#346](https://github.com/alrayyes/hush-hush-python/issues/346)) ([20b911e](https://github.com/alrayyes/hush-hush-python/commit/20b911ec37e8ee6fbdabcddb7574e0b44ec6942f))
+
+
+### Documentation
+
+* say reading the audit log needs a write token ([#349](https://github.com/alrayyes/hush-hush-python/issues/349)) ([0ea6bb0](https://github.com/alrayyes/hush-hush-python/commit/0ea6bb0c9da5e7667f230e19fb47ddd2e42afbf4))
+
 ## [5.0.0](https://github.com/alrayyes/hush-hush-python/compare/v4.1.40...v5.0.0) (2026-12-04)
 
 
