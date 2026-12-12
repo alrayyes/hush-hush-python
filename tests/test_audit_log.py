@@ -25,8 +25,7 @@ def test_query_audit_log_filters(make_server):
     entries = client.query_audit_log(object_id="obj-1")
     assert len(entries) == 1
     assert entries[0].object_id == "obj-1"
-    # query_audit_log() doesn't expose limit, so the generated client always
-    # sends its default (50). order defaults to asc, as hush-hush's own does.
+    # Unasked, the client sends the server's own defaults: 50 entries, oldest first.
     assert parse_qs(got_query["value"]) == {
         "object_id": ["obj-1"],
         "limit": ["50"],
@@ -34,27 +33,46 @@ def test_query_audit_log_filters(make_server):
     }
 
 
-def test_query_audit_log_returns_full_result_set_no_iterator(make_server):
-    # hush-hush's /audit-log has no pagination parameters — this is a
-    # regression guard against ever reintroducing a cursor/iterator, not a
-    # test of real pagination behavior.
-    def handler(req):
-        entries = [
-            {
-                "id": i,
-                "object_id": "obj",
-                "action": "read",
-                "timestamp": "1970-01-01T00:00:00Z",
-                "ip": "203.0.113.1",
-            }
-            for i in range(250)
-        ]
-        req.send_json(200, json.dumps(entries).encode())
+def test_query_audit_log_sends_the_paging_and_sorting_parameters(make_server):
+    got_query = {}
+    client = Client(make_server(_audit_handler(got_query)).base_url)
 
-    server = make_server(handler)
-    client = Client(server.base_url)
-    entries = client.query_audit_log()
-    assert len(entries) == 250
+    client.query_audit_log(
+        actor="deploy-bot",
+        limit=500,
+        after=0,
+        before=900,
+        cursor=42,
+        sort="action",
+        order="desc",
+    )
+
+    assert parse_qs(got_query["value"]) == {
+        "actor": ["deploy-bot"],
+        "limit": ["500"],
+        "after": ["0"],
+        "before": ["900"],
+        "cursor": ["42"],
+        "sort": ["action"],
+        "order": ["desc"],
+    }
+
+
+async def test_async_query_audit_log_sends_the_paging_parameters(make_server):
+    got_query = {}
+    client = AsyncClient(make_server(_audit_handler(got_query)).base_url)
+
+    await client.query_audit_log(limit=2, after=7, actor="ci", sort="actor", cursor=3, before=9)
+
+    assert parse_qs(got_query["value"]) == {
+        "actor": ["ci"],
+        "limit": ["2"],
+        "after": ["7"],
+        "before": ["9"],
+        "cursor": ["3"],
+        "sort": ["actor"],
+        "order": ["asc"],
+    }
 
 
 def _audit_handler(got_query):

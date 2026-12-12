@@ -23,6 +23,7 @@ from ._generated.models.create_object_request import CreateObjectRequest as _Cre
 from ._generated.models.health import Health
 from ._generated.models.object_metadata import ObjectMetadata
 from ._generated.models.query_audit_log_order import QueryAuditLogOrder
+from ._generated.models.query_audit_log_sort import QueryAuditLogSort
 from ._generated.models.update_object_request import UpdateObjectRequest as _UpdateObjectRequestBody
 from ._generated.models.used_by import UsedBy
 from ._generated.types import UNSET
@@ -257,14 +258,22 @@ class Client:
         from_: datetime | None = None,
         to: datetime | None = None,
         order: Literal["asc", "desc"] = "asc",
+        actor: str | None = None,
+        sort: Literal["object_id", "action", "actor"] | None = None,
+        limit: int = 50,
+        after: int | None = None,
+        before: int | None = None,
+        cursor: int | None = None,
     ) -> list[AuditLogEntry]:
         """Queries the audit log — every create, read, update, and delete
         call is recorded here. Needs a write token (``api_key``). Filters
         combine with AND when more than one is given.
 
-        hush-hush's `/audit-log` endpoint has no pagination parameters, so
-        this always returns the full matching result set as a single list,
-        never a page plus a cursor.
+        One call returns one page, 50 entries unless ``limit`` asks for more.
+        A page as long as ``limit`` may not be the last one. To read on, pass
+        the ``id`` of its last entry: as ``after`` when oldest first, as
+        ``before`` when ``order="desc"``, and as ``cursor`` (in either order)
+        when ``sort`` is set. A page shorter than ``limit`` is the last.
 
         Args:
             object_id: Restrict to entries for this object id.
@@ -274,9 +283,17 @@ class Client:
             order: "asc" (the default) returns oldest entries first, "desc"
                 newest first. Only "asc" and "desc" are accepted, and a type
                 checker rejects anything else.
+            actor: Restrict to entries made by this identity.
+            sort: Order by "object_id", "action" or "actor" instead of by id,
+                entries that tie in id order.
+            limit: The most entries to return, from 1 to 500.
+            after: Restrict to entries whose id is greater than this.
+            before: Restrict to entries whose id is less than this.
+            cursor: With ``sort``, return the entries that follow the entry
+                with this id.
 
         Returns:
-            Matching audit log entries, in the requested order.
+            One page of matching audit log entries, in the requested order.
 
         Raises:
             APIError: If the server responds with anything other than 200.
@@ -288,6 +305,12 @@ class Client:
             from_=from_ or UNSET,
             to=to or UNSET,
             order=QueryAuditLogOrder(order),
+            actor=actor or UNSET,
+            sort=QueryAuditLogSort(sort) if sort else UNSET,
+            limit=limit,
+            after=UNSET if after is None else after,
+            before=UNSET if before is None else before,
+            cursor=UNSET if cursor is None else cursor,
         )
         _raise_for_status(response, 200)
         assert isinstance(response.parsed, list)
@@ -390,6 +413,12 @@ class AsyncClient:
         from_: datetime | None = None,
         to: datetime | None = None,
         order: Literal["asc", "desc"] = "asc",
+        actor: str | None = None,
+        sort: Literal["object_id", "action", "actor"] | None = None,
+        limit: int = 50,
+        after: int | None = None,
+        before: int | None = None,
+        cursor: int | None = None,
     ) -> list[AuditLogEntry]:
         """See [Client.query_audit_log][hush_hush.Client.query_audit_log]."""
         response = await _query_audit_log.asyncio_detailed(
@@ -399,6 +428,12 @@ class AsyncClient:
             from_=from_ or UNSET,
             to=to or UNSET,
             order=QueryAuditLogOrder(order),
+            actor=actor or UNSET,
+            sort=QueryAuditLogSort(sort) if sort else UNSET,
+            limit=limit,
+            after=UNSET if after is None else after,
+            before=UNSET if before is None else before,
+            cursor=UNSET if cursor is None else cursor,
         )
         _raise_for_status(response, 200)
         assert isinstance(response.parsed, list)
