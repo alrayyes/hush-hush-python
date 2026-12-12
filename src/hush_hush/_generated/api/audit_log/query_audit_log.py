@@ -97,6 +97,11 @@ def _parse_response(
 
         return response_400
 
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+        return response_401
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -121,7 +126,7 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
@@ -138,8 +143,12 @@ def sync_detailed(
 
      Every create, read, update, and delete call is recorded here -
     this is what answers "did anyone fetch this ciphertext" during a
-    rotation or incident, since v1 has no pre-fetch access check.
-    Filters combine with AND when more than one is given.
+    rotation or incident. Filters combine with AND when more than one is
+    given.
+
+    It names who fetched what, so it takes a write token or a session
+    (docs/adr/0040-the-audit-log-takes-a-credential.md). A consumer read
+    token is refused.
 
     Args:
         object_id (str | Unset): A caller-chosen, unique identifier for an object - what every
@@ -192,7 +201,7 @@ def sync_detailed(
 
 def sync(
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
@@ -209,8 +218,12 @@ def sync(
 
      Every create, read, update, and delete call is recorded here -
     this is what answers "did anyone fetch this ciphertext" during a
-    rotation or incident, since v1 has no pre-fetch access check.
-    Filters combine with AND when more than one is given.
+    rotation or incident. Filters combine with AND when more than one is
+    given.
+
+    It names who fetched what, so it takes a write token or a session
+    (docs/adr/0040-the-audit-log-takes-a-credential.md). A consumer read
+    token is refused.
 
     Args:
         object_id (str | Unset): A caller-chosen, unique identifier for an object - what every
@@ -258,7 +271,7 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
@@ -275,8 +288,12 @@ async def asyncio_detailed(
 
      Every create, read, update, and delete call is recorded here -
     this is what answers "did anyone fetch this ciphertext" during a
-    rotation or incident, since v1 has no pre-fetch access check.
-    Filters combine with AND when more than one is given.
+    rotation or incident. Filters combine with AND when more than one is
+    given.
+
+    It names who fetched what, so it takes a write token or a session
+    (docs/adr/0040-the-audit-log-takes-a-credential.md). A consumer read
+    token is refused.
 
     Args:
         object_id (str | Unset): A caller-chosen, unique identifier for an object - what every
@@ -327,7 +344,7 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
@@ -344,8 +361,12 @@ async def asyncio(
 
      Every create, read, update, and delete call is recorded here -
     this is what answers "did anyone fetch this ciphertext" during a
-    rotation or incident, since v1 has no pre-fetch access check.
-    Filters combine with AND when more than one is given.
+    rotation or incident. Filters combine with AND when more than one is
+    given.
+
+    It names who fetched what, so it takes a write token or a session
+    (docs/adr/0040-the-audit-log-takes-a-credential.md). A consumer read
+    token is refused.
 
     Args:
         object_id (str | Unset): A caller-chosen, unique identifier for an object - what every

@@ -8,6 +8,7 @@ import httpx2
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.audit_log_filter_options import AuditLogFilterOptions
+from ...models.error import Error
 from ...types import Response
 
 
@@ -23,11 +24,16 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
-) -> AuditLogFilterOptions | None:
+) -> AuditLogFilterOptions | Error | None:
     if response.status_code == 200:
         response_200 = AuditLogFilterOptions.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+        return response_401
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -37,7 +43,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx2.Response
-) -> Response[AuditLogFilterOptions]:
+) -> Response[AuditLogFilterOptions | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -48,8 +54,8 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: AuthenticatedClient | Client,
-) -> Response[AuditLogFilterOptions]:
+    client: AuthenticatedClient,
+) -> Response[AuditLogFilterOptions | Error]:
     """List the values GET /audit-log's own filters can select from
 
      Returns every distinct object id, actor, and caller currently
@@ -58,14 +64,14 @@ def sync_detailed(
     audit entry outlives the object it's about by design. Backs the
     web UI's object-id and actor/caller filter select boxes with
     values that actually appear in the log, rather than a free-text
-    guess.
+    guess. Takes the same credential as `GET /audit-log`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AuditLogFilterOptions]
+        Response[AuditLogFilterOptions | Error]
     """
 
     kwargs = _get_kwargs()
@@ -79,8 +85,8 @@ def sync_detailed(
 
 def sync(
     *,
-    client: AuthenticatedClient | Client,
-) -> AuditLogFilterOptions | None:
+    client: AuthenticatedClient,
+) -> AuditLogFilterOptions | Error | None:
     """List the values GET /audit-log's own filters can select from
 
      Returns every distinct object id, actor, and caller currently
@@ -89,14 +95,14 @@ def sync(
     audit entry outlives the object it's about by design. Backs the
     web UI's object-id and actor/caller filter select boxes with
     values that actually appear in the log, rather than a free-text
-    guess.
+    guess. Takes the same credential as `GET /audit-log`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AuditLogFilterOptions
+        AuditLogFilterOptions | Error
     """
 
     return sync_detailed(
@@ -106,8 +112,8 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: AuthenticatedClient | Client,
-) -> Response[AuditLogFilterOptions]:
+    client: AuthenticatedClient,
+) -> Response[AuditLogFilterOptions | Error]:
     """List the values GET /audit-log's own filters can select from
 
      Returns every distinct object id, actor, and caller currently
@@ -116,14 +122,14 @@ async def asyncio_detailed(
     audit entry outlives the object it's about by design. Backs the
     web UI's object-id and actor/caller filter select boxes with
     values that actually appear in the log, rather than a free-text
-    guess.
+    guess. Takes the same credential as `GET /audit-log`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AuditLogFilterOptions]
+        Response[AuditLogFilterOptions | Error]
     """
 
     kwargs = _get_kwargs()
@@ -135,8 +141,8 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: AuthenticatedClient | Client,
-) -> AuditLogFilterOptions | None:
+    client: AuthenticatedClient,
+) -> AuditLogFilterOptions | Error | None:
     """List the values GET /audit-log's own filters can select from
 
      Returns every distinct object id, actor, and caller currently
@@ -145,14 +151,14 @@ async def asyncio(
     audit entry outlives the object it's about by design. Backs the
     web UI's object-id and actor/caller filter select boxes with
     values that actually appear in the log, rather than a free-text
-    guess.
+    guess. Takes the same credential as `GET /audit-log`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AuditLogFilterOptions
+        AuditLogFilterOptions | Error
     """
 
     return (
