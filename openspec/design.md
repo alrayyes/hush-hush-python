@@ -34,7 +34,7 @@ See proposal.md for motivation. Same constraints as the Go SDK (see the equivale
 
 **Retry: network failures, 5xx, and 429 only; exponential backoff with jitter; honor `Retry-After`.** Never retry other 4xx.
 
-**Errors: a typed exception hierarchy** (e.g. `HushHushError` base, `APIError` subclass) carrying status, an optional request-ID attribute (populated when a documented header is present, empty otherwise), and the parsed error body.
+**Errors: a typed exception hierarchy** (for example `HushHushError` base, `APIError` subclass) carrying status, an optional request-ID attribute (populated when a documented header is present, empty otherwise), and the parsed error body.
 
 **Packaging: `uv`, not Poetry.** Corrected during implementation (2026-08-29): checking the org's actual current scaffold (`scaffold-python-cli`) rather than relying on CLAUDE.md's illustrative "npm / poetry / go mod" example shows `uv` is the real, current convention — Poetry was never a settled decision, just an unverified assumption.
 
@@ -43,7 +43,7 @@ See proposal.md for motivation. Same constraints as the Go SDK (see the equivale
 ## Risks / Trade-offs
 
 - [`openapi-python-client` has no enforced custom-code region] → CI check on the generated package's diff shape catches an accidental hand-edit before merge.
-- [A single `httpx`-based hand-written layer driving both sync and async clients is more complex than writing one] → still less total surface area than maintaining two independent client implementations, and matches what mature Python SDKs (e.g. OpenAI's, Anthropic's own) already do.
+- [A single `httpx`-based hand-written layer driving both sync and async clients is more complex than writing one] → still less total surface area than maintaining two independent client implementations, and matches what mature Python SDKs (for example OpenAI's, Anthropic's own) already do.
 - [Full auto-merge applies to all regeneration PRs, so a breaking spec change can auto-merge as a small diff] → accepted risk, per Ryan's explicit repeated auto-merge grant. `openapi-diff`'s classification remains visible after the fact even though it doesn't block.
 - [Floor corrected from 3.10+ to 3.11+ during implementation] → `openapi-python-client` 0.29.0 requires Python >=3.11; a generator that can't run on the floor version isn't a real constraint to hold to. 3.10 was going to reach EOL in October 2026 regardless, so this isn't a meaningful loss of reach.
 
@@ -51,4 +51,4 @@ See proposal.md for motivation. Same constraints as the Go SDK (see the equivale
 
 - Whether hush-hush's responses carry a request-ID header — if not, the exception's `request_id` attribute stays `None`; doesn't change the exception's shape.
 
-Resolved during go-sdk implementation (2026-08-29), applies here too: the audit-log query has no pagination — checked directly against hush-hush's `api/openapi.yaml`. `/audit-log` takes only `object_id`/`caller`/`from`/`to` filters and returns a flat array. Both clients expose a single typed query method returning a list, not an iterator. The spec also documents a sixth operation, `GET /objects/{id}/used-by`, missed in the original proposal; it's included as a typed method alongside create/get/update/delete/audit-log.
+Resolved during the Go SDK work (2026-08-29), applies here too: the audit-log query has no pagination — checked directly against hush-hush's `api/openapi.yaml`. `/audit-log` takes only `object_id`/`caller`/`from`/`to` filters and returns a flat array. Both clients expose a single typed query method returning a list, not an iterator. The spec also documents a sixth operation, `GET /objects/{id}/used-by`, missed in the original proposal; it's included as a typed method alongside create/get/update/delete/audit-log. **Superseded (#350):** the endpoint pages (50 by default, 500 at most) and takes `limit` and cursors; the SDK passes them through, one page per call.

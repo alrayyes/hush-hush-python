@@ -40,8 +40,7 @@ def test_query_audit_log():
         .given("the audit log has at least one entry")
         .with_request("GET", "/audit-log")
         .with_header("Authorization", "Bearer a-token")
-        # query_audit_log() doesn't expose limit, so the generated client
-        # always sends its default (50). order defaults to asc.
+        # Unasked, the client sends the server's own defaults.
         .with_query_parameter("limit", "50")
         .with_query_parameter("order", "asc")
         .will_respond_with(200)

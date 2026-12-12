@@ -34,9 +34,13 @@ print(f"got {len(value)} bytes of sealed ciphertext")
 
 # The audit log records every read and write; querying it needs the API
 # key, like a write does. Entries come oldest first; pass order="desc" for
-# newest first.
-for entry in client.query_audit_log(order="desc"):
-    print(entry.action, entry.object_id, entry.timestamp)
+# newest first. One call returns one page (50 entries by default, 500 at
+# most), so ask for the next one until a page comes back empty.
+page = client.query_audit_log(order="desc", limit=500)
+while page:
+    for entry in page:
+        print(entry.action, entry.object_id, entry.timestamp)
+    page = client.query_audit_log(order="desc", limit=500, before=page[-1].id)
 ```
 
 `AsyncClient` offers the same methods (`await client.get_object(...)`) for

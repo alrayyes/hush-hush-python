@@ -35,7 +35,7 @@ The SDK SHALL expose typed methods, available on both the sync and async client,
 - **THEN** the call fails with the server's 401
 
 ### Requirement: Audit log query
-The SDK SHALL expose a typed method, on both clients, for querying the audit log with optional `object_id`, `caller`, `from`, and `to` filters, returning the full matching result set as a single typed list. hush-hush's `/audit-log` endpoint has no pagination parameters, so the SDK SHALL NOT invent a cursor or iterator over it.
+The SDK SHALL expose a typed method, on both clients, for querying the audit log with optional `object_id`, `caller`, `actor`, `from`, and `to` filters and the `order`, `sort`, `limit`, `after`, `before`, and `cursor` parameters. One call SHALL return one page as a typed list, and the documentation SHALL say how to read the next one. The SDK does not follow pages by itself.
 
 #### Scenario: Query with filters
 - **WHEN** a caller invokes the audit-log query method with one or more filters set
