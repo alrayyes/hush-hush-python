@@ -22,11 +22,12 @@ def test_get_object():
         pact.upon_receiving("a request to get an object")
         .given("an object exists with id my-object")
         .with_request("GET", "/objects/my-object")
+        .with_header("Authorization", "Bearer a-token")
         .will_respond_with(200)
         .with_binary_body(b"sealed-bytes", content_type="application/octet-stream")
     )
     with pact.serve() as srv:
-        client = Client(str(srv.url))
+        client = Client(str(srv.url), api_key="a-token")
         got = client.get_object("my-object")
         assert got == b"sealed-bytes"
     pact.write_file("pact/pacts", overwrite=True)
@@ -38,6 +39,7 @@ def test_query_audit_log():
         pact.upon_receiving("a request to query the audit log")
         .given("the audit log has at least one entry")
         .with_request("GET", "/audit-log")
+        .with_header("Authorization", "Bearer a-token")
         # query_audit_log() doesn't expose limit, so the generated client
         # always sends its default (50). order defaults to asc.
         .with_query_parameter("limit", "50")
@@ -58,7 +60,7 @@ def test_query_audit_log():
         )
     )
     with pact.serve() as srv:
-        client = Client(str(srv.url))
+        client = Client(str(srv.url), api_key="a-token")
         entries = client.query_audit_log()
         assert len(entries) >= 1
     pact.write_file("pact/pacts", overwrite=True)
@@ -70,6 +72,7 @@ def test_query_audit_log_newest_first():
         pact.upon_receiving("a request to query the audit log, newest first")
         .given("the audit log has at least one entry")
         .with_request("GET", "/audit-log")
+        .with_header("Authorization", "Bearer a-token")
         .with_query_parameter("limit", "50")
         .with_query_parameter("order", "desc")
         .will_respond_with(200)
@@ -88,7 +91,7 @@ def test_query_audit_log_newest_first():
         )
     )
     with pact.serve() as srv:
-        client = Client(str(srv.url))
+        client = Client(str(srv.url), api_key="a-token")
         entries = client.query_audit_log(order="desc")
         assert len(entries) >= 1
     pact.write_file("pact/pacts", overwrite=True)

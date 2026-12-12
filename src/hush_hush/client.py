@@ -65,11 +65,9 @@ def _raise_for_status(response: httpx2.Response, ok_status: int) -> None:
 class Client:
     """Synchronous hush-hush client.
 
-    A single instance handles both read and write calls. The credential is
-    only actually required by hush-hush on write operations
-    (create/update/delete); reads (get, used-by, audit-log query) succeed
-    without one, since hush-hush's confidentiality boundary is "who holds a
-    matching private key," not who's calling the endpoint.
+    A single instance handles both read and write calls. hush-hush requires
+    the credential for writes (create/update/delete), get and the audit log;
+    used-by and health work without one.
 
     Args:
         base_url: Base URL of the hush-hush instance to call, e.g.
@@ -162,7 +160,8 @@ class Client:
 
     def get_object(self, slug: str, *, caller: str | None = None) -> bytes:
         """Fetches an object's sealed ciphertext exactly as stored — this
-        SDK never decrypts it, the same as the server. Needs no credential.
+        SDK never decrypts it, the same as the server.
+        Needs a credential.
 
         Args:
             slug: The object's slug.
