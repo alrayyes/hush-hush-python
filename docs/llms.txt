@@ -6,8 +6,8 @@
 > on objects, querying the audit log, and checking what consumes a secret.
 
 Requires Python 3.11+. `pip install hush-hush`. An API key
-(`HUSH_HUSH_API_KEY` or passed explicitly) is only needed for write
-operations — reads (get, used-by, audit-log query) work without one.
+(`HUSH_HUSH_API_KEY` or passed explicitly) is needed for write operations,
+get and the audit log; used-by works without one.
 
 ## Docs
 

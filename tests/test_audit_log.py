@@ -91,3 +91,25 @@ async def test_async_query_audit_log_order_defaults_to_asc(make_server):
     server = make_server(_audit_handler(got_query))
     await AsyncClient(server.base_url).query_audit_log()
     assert parse_qs(got_query["value"])["order"] == ["asc"]
+
+
+def _auth_handler(got):
+    def handler(req):
+        got["value"] = req.headers.get("Authorization")
+        req.send_json(200, b"[]")
+
+    return handler
+
+
+def test_query_audit_log_sends_the_api_key(make_server):
+    got = {}
+    server = make_server(_auth_handler(got))
+    Client(server.base_url, api_key="a-token").query_audit_log()
+    assert got["value"] == "Bearer a-token"
+
+
+async def test_async_query_audit_log_sends_the_api_key(make_server):
+    got = {}
+    server = make_server(_auth_handler(got))
+    await AsyncClient(server.base_url, api_key="a-token").query_audit_log()
+    assert got["value"] == "Bearer a-token"

@@ -65,17 +65,17 @@ def _raise_for_status(response: httpx2.Response, ok_status: int) -> None:
 class Client:
     """Synchronous hush-hush client.
 
-    A single instance handles both read and write calls. The credential is
-    only actually required by hush-hush on write operations
-    (create/update/delete); reads (get, used-by, audit-log query) succeed
-    without one, since hush-hush's confidentiality boundary is "who holds a
-    matching private key," not who's calling the endpoint.
+    A single instance handles both read and write calls. Writes
+    (create/update/delete) and the audit log need a write token. Get needs a
+    write token or a consumer read token for a consumer in the object's
+    used_by. used-by and health work without a credential.
 
     Args:
         base_url: Base URL of the hush-hush instance to call, e.g.
             `"https://hush-hush.example.com"`.
-        api_key: Bearer credential for write operations. Falls back to the
-            `HUSH_HUSH_API_KEY` environment variable when not given.
+        api_key: Bearer credential, a write token or a consumer read token.
+            Falls back to the `HUSH_HUSH_API_KEY` environment variable when
+            not given.
         timeout: Per-request timeout, in seconds.
         max_retries: How many times a request is retried after a network
             failure or a 5xx/429 response before the error is raised to the
@@ -162,7 +162,9 @@ class Client:
 
     def get_object(self, slug: str, *, caller: str | None = None) -> bytes:
         """Fetches an object's sealed ciphertext exactly as stored — this
-        SDK never decrypts it, the same as the server. Needs no credential.
+        SDK never decrypts it, the same as the server.
+        Needs a write token, or a consumer read token for a consumer in the
+        object's used_by.
 
         Args:
             slug: The object's slug.
@@ -257,8 +259,8 @@ class Client:
         order: Literal["asc", "desc"] = "asc",
     ) -> list[AuditLogEntry]:
         """Queries the audit log — every create, read, update, and delete
-        call is recorded here. Needs no credential. Filters combine with
-        AND when more than one is given.
+        call is recorded here. Needs a write token (``api_key``). Filters
+        combine with AND when more than one is given.
 
         hush-hush's `/audit-log` endpoint has no pagination parameters, so
         this always returns the full matching result set as a single list,
