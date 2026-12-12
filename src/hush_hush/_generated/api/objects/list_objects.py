@@ -14,6 +14,7 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
+    slug: str | Unset = UNSET,
     used_by: str | Unset = UNSET,
     tag: list[str] | Unset = UNSET,
     limit: int | Unset = 50,
@@ -21,6 +22,8 @@ def _get_kwargs(
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
+
+    params["slug"] = slug
 
     params["used_by"] = used_by
 
@@ -93,6 +96,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
+    slug: str | Unset = UNSET,
     used_by: str | Unset = UNSET,
     tag: list[str] | Unset = UNSET,
     limit: int | Unset = 50,
@@ -113,6 +117,14 @@ def sync_detailed(
     requirement).
 
     Args:
+        slug (str | Unset): A caller-chosen, unique identifier for an object - what every
+            documented request path (URL, CLI, API) addresses it by. Letters of
+            either case, digits, `_` and `-`, starting with a letter or digit;
+            names are case-sensitive, so `Api_Token` and `api_token` are two
+            secrets. Create and rename follow the same rule. The
+            object's internal id is a separate, opaque value never exposed to
+            or accepted from a caller (specs/secret-objects/spec.md's
+            "Internal id decoupled from user-facing slug" requirement).
         used_by (str | Unset):
         tag (list[str] | Unset):
         limit (int | Unset):  Default: 50.
@@ -127,6 +139,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        slug=slug,
         used_by=used_by,
         tag=tag,
         limit=limit,
@@ -143,6 +156,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
+    slug: str | Unset = UNSET,
     used_by: str | Unset = UNSET,
     tag: list[str] | Unset = UNSET,
     limit: int | Unset = 50,
@@ -163,6 +177,14 @@ def sync(
     requirement).
 
     Args:
+        slug (str | Unset): A caller-chosen, unique identifier for an object - what every
+            documented request path (URL, CLI, API) addresses it by. Letters of
+            either case, digits, `_` and `-`, starting with a letter or digit;
+            names are case-sensitive, so `Api_Token` and `api_token` are two
+            secrets. Create and rename follow the same rule. The
+            object's internal id is a separate, opaque value never exposed to
+            or accepted from a caller (specs/secret-objects/spec.md's
+            "Internal id decoupled from user-facing slug" requirement).
         used_by (str | Unset):
         tag (list[str] | Unset):
         limit (int | Unset):  Default: 50.
@@ -178,6 +200,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        slug=slug,
         used_by=used_by,
         tag=tag,
         limit=limit,
@@ -188,6 +211,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
+    slug: str | Unset = UNSET,
     used_by: str | Unset = UNSET,
     tag: list[str] | Unset = UNSET,
     limit: int | Unset = 50,
@@ -208,6 +232,14 @@ async def asyncio_detailed(
     requirement).
 
     Args:
+        slug (str | Unset): A caller-chosen, unique identifier for an object - what every
+            documented request path (URL, CLI, API) addresses it by. Letters of
+            either case, digits, `_` and `-`, starting with a letter or digit;
+            names are case-sensitive, so `Api_Token` and `api_token` are two
+            secrets. Create and rename follow the same rule. The
+            object's internal id is a separate, opaque value never exposed to
+            or accepted from a caller (specs/secret-objects/spec.md's
+            "Internal id decoupled from user-facing slug" requirement).
         used_by (str | Unset):
         tag (list[str] | Unset):
         limit (int | Unset):  Default: 50.
@@ -222,6 +254,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        slug=slug,
         used_by=used_by,
         tag=tag,
         limit=limit,
@@ -236,6 +269,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
+    slug: str | Unset = UNSET,
     used_by: str | Unset = UNSET,
     tag: list[str] | Unset = UNSET,
     limit: int | Unset = 50,
@@ -256,6 +290,14 @@ async def asyncio(
     requirement).
 
     Args:
+        slug (str | Unset): A caller-chosen, unique identifier for an object - what every
+            documented request path (URL, CLI, API) addresses it by. Letters of
+            either case, digits, `_` and `-`, starting with a letter or digit;
+            names are case-sensitive, so `Api_Token` and `api_token` are two
+            secrets. Create and rename follow the same rule. The
+            object's internal id is a separate, opaque value never exposed to
+            or accepted from a caller (specs/secret-objects/spec.md's
+            "Internal id decoupled from user-facing slug" requirement).
         used_by (str | Unset):
         tag (list[str] | Unset):
         limit (int | Unset):  Default: 50.
@@ -272,6 +314,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            slug=slug,
             used_by=used_by,
             tag=tag,
             limit=limit,
