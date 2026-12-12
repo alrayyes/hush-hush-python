@@ -35,10 +35,9 @@ class AuditLogEntry:
         timestamp (datetime.datetime):
         ip (str): The request's source IP. Unlike caller, this is never
             self-reported - it's the one piece of the request nobody gets
-            to lie about via a header. Currently the immediate TCP peer's
-            address; this service isn't deployed behind a reverse proxy or
-            load balancer, so X-Forwarded-For (or similar) support isn't
-            implemented yet.
+            to lie about via a header. It is the immediate TCP peer's
+            address, so behind a reverse proxy or load balancer it is the
+            proxy's: X-Forwarded-For (or similar) isn't read.
         variant_id (UUID | Unset): The UUID of the object the entry is about. `object_id` is only its name, which
             several variants can share. Left out of an entry written before this was recorded.
         caller (str | Unset): The caller's presented identity, if any.
