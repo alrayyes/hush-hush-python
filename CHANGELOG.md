@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.8](https://github.com/alrayyes/hush-hush-python/compare/v5.0.7...v5.0.8) (2026-12-14)
+
+
+### Documentation
+
+* say get_object_used_by needs a credential ([#373](https://github.com/alrayyes/hush-hush-python/issues/373)) ([10135c6](https://github.com/alrayyes/hush-hush-python/commit/10135c6d698b45502514fa755f2d24843310c29d))
+
 ## [5.0.7](https://github.com/alrayyes/hush-hush-python/compare/v5.0.6...v5.0.7) (2026-12-14)
 
 
