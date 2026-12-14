@@ -67,9 +67,9 @@ class Client:
     """Synchronous hush-hush client.
 
     A single instance handles both read and write calls. Writes
-    (create/update/delete) and the audit log need a write token. Get needs a
-    write token or a consumer read token for a consumer in the object's
-    used_by. used-by and health work without a credential.
+    (create/update/delete) and the audit log need a write token. Get and
+    used-by need a write token or a consumer read token for a consumer in the
+    object's used_by. Health works without a credential.
 
     Args:
         base_url: Base URL of the hush-hush instance to call, e.g.
@@ -233,8 +233,8 @@ class Client:
 
     def get_object_used_by(self, slug: str) -> UsedBy:
         """Returns the recorded list of consumers for an object — the "what
-        depends on this" mapping set at creation. Needs a credential: the
-        API key.
+        depends on this" mapping set at creation. Needs a credential: a write
+        token, or a consumer read token for a consumer in the object's used_by.
 
         Args:
             slug: The object's slug.
