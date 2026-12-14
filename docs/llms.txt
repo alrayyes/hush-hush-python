@@ -7,7 +7,7 @@
 
 Requires Python 3.11+. `pip install hush-hush`. An API key
 (`HUSH_HUSH_API_KEY` or passed explicitly) is needed for write operations,
-get and the audit log; used-by works without one.
+get, used-by and the audit log.
 
 ## Docs
 

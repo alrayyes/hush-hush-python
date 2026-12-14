@@ -45,8 +45,8 @@ while page:
 
 `AsyncClient` offers the same methods (`await client.get_object(...)`) for
 async code. The API key is required for write operations
-(create/update/delete), get and reading the audit log; used-by works without
-one. A consumer read token also works for get. `caller`, accepted by most
+(create/update/delete), get, used-by and reading the audit log. A consumer
+read token also works for get and used-by. `caller`, accepted by most
 methods, is optional. See the [full API
 reference](https://alrayyes.github.io/hush-hush-python/) for everything else.
 The latest green run's test and coverage reports are at
