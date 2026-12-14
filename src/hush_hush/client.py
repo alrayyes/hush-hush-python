@@ -233,7 +233,8 @@ class Client:
 
     def get_object_used_by(self, slug: str) -> UsedBy:
         """Returns the recorded list of consumers for an object — the "what
-        depends on this" mapping set at creation. Needs no credential.
+        depends on this" mapping set at creation. Needs a credential: the
+        API key.
 
         Args:
             slug: The object's slug.
