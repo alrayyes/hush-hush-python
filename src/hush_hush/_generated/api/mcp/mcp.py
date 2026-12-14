@@ -85,9 +85,8 @@ def sync_detailed(
     log (docs/adr/0019-mcp-endpoint.md).
 
     Gated the same way every other write route is, applied uniformly
-    across every tool - including get and list, which are
-    unauthenticated (get) or write-token-or-session-gated (list) over
-    their plain HTTP equivalents. One authenticated MCP session
+    across every tool - including get and used_by, which also take a
+    consumer read token over their plain HTTP equivalents. One authenticated MCP session
     performs every operation, rather than each tool reproducing
     its HTTP twin's own auth shape.
 
@@ -138,9 +137,8 @@ def sync(
     log (docs/adr/0019-mcp-endpoint.md).
 
     Gated the same way every other write route is, applied uniformly
-    across every tool - including get and list, which are
-    unauthenticated (get) or write-token-or-session-gated (list) over
-    their plain HTTP equivalents. One authenticated MCP session
+    across every tool - including get and used_by, which also take a
+    consumer read token over their plain HTTP equivalents. One authenticated MCP session
     performs every operation, rather than each tool reproducing
     its HTTP twin's own auth shape.
 
@@ -186,9 +184,8 @@ async def asyncio_detailed(
     log (docs/adr/0019-mcp-endpoint.md).
 
     Gated the same way every other write route is, applied uniformly
-    across every tool - including get and list, which are
-    unauthenticated (get) or write-token-or-session-gated (list) over
-    their plain HTTP equivalents. One authenticated MCP session
+    across every tool - including get and used_by, which also take a
+    consumer read token over their plain HTTP equivalents. One authenticated MCP session
     performs every operation, rather than each tool reproducing
     its HTTP twin's own auth shape.
 
@@ -237,9 +234,8 @@ async def asyncio(
     log (docs/adr/0019-mcp-endpoint.md).
 
     Gated the same way every other write route is, applied uniformly
-    across every tool - including get and list, which are
-    unauthenticated (get) or write-token-or-session-gated (list) over
-    their plain HTTP equivalents. One authenticated MCP session
+    across every tool - including get and used_by, which also take a
+    consumer read token over their plain HTTP equivalents. One authenticated MCP session
     performs every operation, rather than each tool reproducing
     its HTTP twin's own auth shape.
 

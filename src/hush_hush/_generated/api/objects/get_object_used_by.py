@@ -56,6 +56,11 @@ def _parse_response(
 
         return response_400
 
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+        return response_401
+
     if response.status_code == 404:
         response_404 = Error.from_dict(response.json())
 
@@ -91,7 +96,7 @@ def _build_response(
 def sync_detailed(
     slug: str,
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     id: UUID | Unset = UNSET,
     consumer: str | Unset = UNSET,
 ) -> Response[Error | UsedBy]:
@@ -100,6 +105,9 @@ def sync_detailed(
      Returns the recorded list of consumers (repos or hosts) for an
     object - the "what depends on this" mapping, kept queryable rather
     than left as an implied convention.
+
+    Takes the same credentials as fetching the object. A consumer token
+    outside the object's `used_by` gets the 404 an unknown slug would.
 
     Args:
         slug (str): A caller-chosen, unique identifier for an object - what every
@@ -137,7 +145,7 @@ def sync_detailed(
 def sync(
     slug: str,
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     id: UUID | Unset = UNSET,
     consumer: str | Unset = UNSET,
 ) -> Error | UsedBy | None:
@@ -146,6 +154,9 @@ def sync(
      Returns the recorded list of consumers (repos or hosts) for an
     object - the "what depends on this" mapping, kept queryable rather
     than left as an implied convention.
+
+    Takes the same credentials as fetching the object. A consumer token
+    outside the object's `used_by` gets the 404 an unknown slug would.
 
     Args:
         slug (str): A caller-chosen, unique identifier for an object - what every
@@ -178,7 +189,7 @@ def sync(
 async def asyncio_detailed(
     slug: str,
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     id: UUID | Unset = UNSET,
     consumer: str | Unset = UNSET,
 ) -> Response[Error | UsedBy]:
@@ -187,6 +198,9 @@ async def asyncio_detailed(
      Returns the recorded list of consumers (repos or hosts) for an
     object - the "what depends on this" mapping, kept queryable rather
     than left as an implied convention.
+
+    Takes the same credentials as fetching the object. A consumer token
+    outside the object's `used_by` gets the 404 an unknown slug would.
 
     Args:
         slug (str): A caller-chosen, unique identifier for an object - what every
@@ -222,7 +236,7 @@ async def asyncio_detailed(
 async def asyncio(
     slug: str,
     *,
-    client: AuthenticatedClient | Client,
+    client: AuthenticatedClient,
     id: UUID | Unset = UNSET,
     consumer: str | Unset = UNSET,
 ) -> Error | UsedBy | None:
@@ -231,6 +245,9 @@ async def asyncio(
      Returns the recorded list of consumers (repos or hosts) for an
     object - the "what depends on this" mapping, kept queryable rather
     than left as an implied convention.
+
+    Takes the same credentials as fetching the object. A consumer token
+    outside the object's `used_by` gets the 404 an unknown slug would.
 
     Args:
         slug (str): A caller-chosen, unique identifier for an object - what every
