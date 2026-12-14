@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.7](https://github.com/alrayyes/hush-hush-python/compare/v5.0.6...v5.0.7) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump the python-dependencies group across 1 directory with 2 updates ([#369](https://github.com/alrayyes/hush-hush-python/issues/369)) ([85ebe7d](https://github.com/alrayyes/hush-hush-python/commit/85ebe7dff39875ab091dd3450ee85671546dc9c4))
+* regenerate client from updated hush-hush spec ([#370](https://github.com/alrayyes/hush-hush-python/issues/370)) ([eaf7821](https://github.com/alrayyes/hush-hush-python/commit/eaf7821916782e6af2d210f26f6939e3c9747685))
+
 ## [5.0.6](https://github.com/alrayyes/hush-hush-python/compare/v5.0.5...v5.0.6) (2026-12-12)
 
 
