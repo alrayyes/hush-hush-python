@@ -24,10 +24,13 @@ class OwnerIdentity:
         recovery_created_at (datetime.datetime | Unset): When the current recovery phrase was made. Absent for a phrase
             made
             before the server kept the date.
+        last_recovery_at (datetime.datetime | Unset): When the recovery phrase last signed the owner in. Absent if it
+            never has.
     """
 
     public_key: str | Unset = UNSET
     recovery_created_at: datetime.datetime | Unset = UNSET
+    last_recovery_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,6 +40,10 @@ class OwnerIdentity:
         if not isinstance(self.recovery_created_at, Unset):
             recovery_created_at = self.recovery_created_at.isoformat()
 
+        last_recovery_at: str | Unset = UNSET
+        if not isinstance(self.last_recovery_at, Unset):
+            last_recovery_at = self.last_recovery_at.isoformat()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -44,6 +51,8 @@ class OwnerIdentity:
             field_dict["public_key"] = public_key
         if recovery_created_at is not UNSET:
             field_dict["recovery_created_at"] = recovery_created_at
+        if last_recovery_at is not UNSET:
+            field_dict["last_recovery_at"] = last_recovery_at
 
         return field_dict
 
@@ -59,9 +68,17 @@ class OwnerIdentity:
         else:
             recovery_created_at = datetime.datetime.fromisoformat(_recovery_created_at)
 
+        _last_recovery_at = d.pop("last_recovery_at", UNSET)
+        last_recovery_at: datetime.datetime | Unset
+        if isinstance(_last_recovery_at, Unset):
+            last_recovery_at = UNSET
+        else:
+            last_recovery_at = datetime.datetime.fromisoformat(_last_recovery_at)
+
         owner_identity = cls(
             public_key=public_key,
             recovery_created_at=recovery_created_at,
+            last_recovery_at=last_recovery_at,
         )
 
         owner_identity.additional_properties = d
