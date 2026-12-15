@@ -592,7 +592,7 @@ wheels = [
 
 [[package]]
 name = "hush-hush"
-version = "5.0.12"
+version = "5.0.13"
 source = { editable = "." }
 dependencies = [
     { name = "httpx2" },
