@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.phrase_replace_request_credential import PhraseReplaceRequestCredential
 
@@ -22,11 +24,17 @@ class PhraseReplaceRequest:
         credential (PhraseReplaceRequestCredential): The passkey's assertion response.
         recovery_wrapped_identity (str): The identity wrapped under the new phrase.
         recovery_signature (str): Base64 Ed25519 signature by the new verifier.
+        public_key (str | Unset): The new escrowed identity's age recipient string. Only for an
+            account that has no identity yet.
+        wrapped_identity (str | Unset): The asserting passkey's own wrapped copy of that identity, if it
+            has PRF. Goes with `public_key`.
     """
 
     credential: PhraseReplaceRequestCredential
     recovery_wrapped_identity: str
     recovery_signature: str
+    public_key: str | Unset = UNSET
+    wrapped_identity: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,6 +43,10 @@ class PhraseReplaceRequest:
         recovery_wrapped_identity = self.recovery_wrapped_identity
 
         recovery_signature = self.recovery_signature
+
+        public_key = self.public_key
+
+        wrapped_identity = self.wrapped_identity
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -45,6 +57,10 @@ class PhraseReplaceRequest:
                 "recovery_signature": recovery_signature,
             }
         )
+        if public_key is not UNSET:
+            field_dict["public_key"] = public_key
+        if wrapped_identity is not UNSET:
+            field_dict["wrapped_identity"] = wrapped_identity
 
         return field_dict
 
@@ -59,10 +75,16 @@ class PhraseReplaceRequest:
 
         recovery_signature = d.pop("recovery_signature")
 
+        public_key = d.pop("public_key", UNSET)
+
+        wrapped_identity = d.pop("wrapped_identity", UNSET)
+
         phrase_replace_request = cls(
             credential=credential,
             recovery_wrapped_identity=recovery_wrapped_identity,
             recovery_signature=recovery_signature,
+            public_key=public_key,
+            wrapped_identity=wrapped_identity,
         )
 
         phrase_replace_request.additional_properties = d
