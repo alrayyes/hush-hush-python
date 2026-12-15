@@ -31,7 +31,9 @@ class AuditLogEntry:
             object's internal id is a separate, opaque value never exposed to
             or accepted from a caller (specs/secret-objects/spec.md's
             "Internal id decoupled from user-facing slug" requirement).
-        action (AuditLogEntryAction):
+        action (AuditLogEntryAction): What happened. `create`, `read`, `update` and `delete` are about a
+            secret object. The `token_` actions are about a token, and then
+            `object_id` is the token's id and never its secret.
         timestamp (datetime.datetime):
         ip (str): The request's source IP. Unlike caller, this is never
             self-reported - it's the one piece of the request nobody gets
@@ -43,7 +45,8 @@ class AuditLogEntry:
         caller (str | Unset): The caller's presented identity, if any.
         actor_type (AuditLogEntryActorType | Unset): The kind of verified credential that authenticated this call -
             absent for an unauthenticated read. Unlike caller, this is
-            never self-reported.
+            never self-reported. `cli` is a `hush-hush token` command run on
+            the server's own host, which no credential names.
         actor_id (str | Unset): The specific token id or admin account this call was
             authenticated as - absent for an unauthenticated read.
     """
