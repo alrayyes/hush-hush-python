@@ -33,7 +33,9 @@ class AuditLogEntry:
             "Internal id decoupled from user-facing slug" requirement).
         action (AuditLogEntryAction): What happened. `create`, `read`, `update` and `delete` are about a
             secret object. The `token_` actions are about a token, and then
-            `object_id` is the token's id and never its secret.
+            `object_id` is the token's id and never its secret. The `recovery_`
+            actions are about the owner's recovery phrase, and then `object_id`
+            is the owner's user id.
         timestamp (datetime.datetime):
         ip (str): The request's source IP. Unlike caller, this is never
             self-reported - it's the one piece of the request nobody gets
