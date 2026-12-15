@@ -71,9 +71,10 @@ def sync_detailed(
      Starts a WebAuthn registration ceremony and returns the
     credential-creation options a browser passes to
     `navigator.credentials.create()`. Anonymous when no admin account
-    exists yet (this is how the account is first created); requires a
-    valid session otherwise, since adding a passkey to an existing
-    account shouldn't be reachable by an unauthenticated caller.
+    exists yet (this is how the account is first created). Otherwise it
+    needs a session issued by a passkey login in the last five minutes,
+    so a session on its own, such as a stolen cookie, can't add a
+    passkey: sign in again with an existing passkey first.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -101,9 +102,10 @@ def sync(
      Starts a WebAuthn registration ceremony and returns the
     credential-creation options a browser passes to
     `navigator.credentials.create()`. Anonymous when no admin account
-    exists yet (this is how the account is first created); requires a
-    valid session otherwise, since adding a passkey to an existing
-    account shouldn't be reachable by an unauthenticated caller.
+    exists yet (this is how the account is first created). Otherwise it
+    needs a session issued by a passkey login in the last five minutes,
+    so a session on its own, such as a stolen cookie, can't add a
+    passkey: sign in again with an existing passkey first.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,9 +129,10 @@ async def asyncio_detailed(
      Starts a WebAuthn registration ceremony and returns the
     credential-creation options a browser passes to
     `navigator.credentials.create()`. Anonymous when no admin account
-    exists yet (this is how the account is first created); requires a
-    valid session otherwise, since adding a passkey to an existing
-    account shouldn't be reachable by an unauthenticated caller.
+    exists yet (this is how the account is first created). Otherwise it
+    needs a session issued by a passkey login in the last five minutes,
+    so a session on its own, such as a stolen cookie, can't add a
+    passkey: sign in again with an existing passkey first.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,9 +158,10 @@ async def asyncio(
      Starts a WebAuthn registration ceremony and returns the
     credential-creation options a browser passes to
     `navigator.credentials.create()`. Anonymous when no admin account
-    exists yet (this is how the account is first created); requires a
-    valid session otherwise, since adding a passkey to an existing
-    account shouldn't be reachable by an unauthenticated caller.
+    exists yet (this is how the account is first created). Otherwise it
+    needs a session issued by a passkey login in the last five minutes,
+    so a session on its own, such as a stolen cookie, can't add a
+    passkey: sign in again with an existing passkey first.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
