@@ -30,6 +30,11 @@ from .mcp_response_200 import McpResponse200
 from .object_metadata import ObjectMetadata
 from .owner_identity import OwnerIdentity
 from .patch_object_request import PatchObjectRequest
+from .phrase_replace_begin_request import PhraseReplaceBeginRequest
+from .phrase_replace_begin_response import PhraseReplaceBeginResponse
+from .phrase_replace_begin_response_options import PhraseReplaceBeginResponseOptions
+from .phrase_replace_request import PhraseReplaceRequest
+from .phrase_replace_request_credential import PhraseReplaceRequestCredential
 from .preferences import Preferences
 from .preferences_theme_type_1 import PreferencesThemeType1
 from .preferences_theme_type_2_type_1 import PreferencesThemeType2Type1
@@ -80,6 +85,11 @@ __all__ = (
     "ObjectMetadata",
     "OwnerIdentity",
     "PatchObjectRequest",
+    "PhraseReplaceBeginRequest",
+    "PhraseReplaceBeginResponse",
+    "PhraseReplaceBeginResponseOptions",
+    "PhraseReplaceRequest",
+    "PhraseReplaceRequestCredential",
     "Preferences",
     "PreferencesThemeType1",
     "PreferencesThemeType2Type1",
