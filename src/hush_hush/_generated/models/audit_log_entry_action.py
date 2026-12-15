@@ -7,6 +7,7 @@ class AuditLogEntryAction(StrEnum):
     CREATE = "create"
     DELETE = "delete"
     READ = "read"
+    RECOVERY_USED = "recovery_used"
     TOKEN_CREATE = "token_create"
     TOKEN_EXTEND = "token_extend"
     TOKEN_PURGE = "token_purge"

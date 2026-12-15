@@ -44,6 +44,8 @@ from .query_audit_log_sort import QueryAuditLogSort
 from .ready import Ready
 from .ready_status import ReadyStatus
 from .recover_begin_response import RecoverBeginResponse
+from .recover_complete_request import RecoverCompleteRequest
+from .recover_complete_request_credential import RecoverCompleteRequestCredential
 from .recover_prove_request import RecoverProveRequest
 from .recover_prove_response import RecoverProveResponse
 from .recover_prove_response_options import RecoverProveResponseOptions
@@ -103,6 +105,8 @@ __all__ = (
     "Ready",
     "ReadyStatus",
     "RecoverBeginResponse",
+    "RecoverCompleteRequest",
+    "RecoverCompleteRequestCredential",
     "RecoverProveRequest",
     "RecoverProveResponse",
     "RecoverProveResponseOptions",
