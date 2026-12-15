@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar
 
@@ -20,19 +21,29 @@ class OwnerIdentity:
         public_key (str | Unset): The session's user's escrowed writer identity public key (an
             age recipient string), absent if that user hasn't completed a
             first registration yet.
+        recovery_created_at (datetime.datetime | Unset): When the current recovery phrase was made. Absent for a phrase
+            made
+            before the server kept the date.
     """
 
     public_key: str | Unset = UNSET
+    recovery_created_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         public_key = self.public_key
+
+        recovery_created_at: str | Unset = UNSET
+        if not isinstance(self.recovery_created_at, Unset):
+            recovery_created_at = self.recovery_created_at.isoformat()
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if public_key is not UNSET:
             field_dict["public_key"] = public_key
+        if recovery_created_at is not UNSET:
+            field_dict["recovery_created_at"] = recovery_created_at
 
         return field_dict
 
@@ -41,8 +52,16 @@ class OwnerIdentity:
         d = dict(src_dict)
         public_key = d.pop("public_key", UNSET)
 
+        _recovery_created_at = d.pop("recovery_created_at", UNSET)
+        recovery_created_at: datetime.datetime | Unset
+        if isinstance(_recovery_created_at, Unset):
+            recovery_created_at = UNSET
+        else:
+            recovery_created_at = datetime.datetime.fromisoformat(_recovery_created_at)
+
         owner_identity = cls(
             public_key=public_key,
+            recovery_created_at=recovery_created_at,
         )
 
         owner_identity.additional_properties = d
