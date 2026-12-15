@@ -4,6 +4,7 @@ from enum import StrEnum
 
 
 class TokenAllowedActionsItem(StrEnum):
+    EXTEND = "extend"
     PURGE = "purge"
     REVOKE = "revoke"
     ROTATE = "rotate"

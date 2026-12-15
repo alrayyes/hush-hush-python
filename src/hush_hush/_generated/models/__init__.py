@@ -20,6 +20,7 @@ from .create_token_request import CreateTokenRequest
 from .credential import Credential
 from .credential_rename_request import CredentialRenameRequest
 from .error import Error
+from .extend_token_request import ExtendTokenRequest
 from .health import Health
 from .login_finish_request import LoginFinishRequest
 from .login_finish_request_credential import LoginFinishRequestCredential
@@ -69,6 +70,7 @@ __all__ = (
     "Credential",
     "CredentialRenameRequest",
     "Error",
+    "ExtendTokenRequest",
     "Health",
     "LoginFinishRequest",
     "LoginFinishRequestCredential",
