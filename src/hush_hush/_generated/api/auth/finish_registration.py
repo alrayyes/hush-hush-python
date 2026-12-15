@@ -88,8 +88,11 @@ def sync_detailed(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs. The escrowed identity is written once: a
-    request that sends a different one is refused whole.
+    caller keeps theirs. Adding to an existing account needs a session
+    issued by a passkey login in the last five minutes, and a caller
+    without one gets a 401 and nothing is stored. The escrowed
+    identity is written once: a request that sends a different one is
+    refused whole.
 
     Args:
         body (RegistrationFinishRequest):
@@ -124,8 +127,11 @@ def sync(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs. The escrowed identity is written once: a
-    request that sends a different one is refused whole.
+    caller keeps theirs. Adding to an existing account needs a session
+    issued by a passkey login in the last five minutes, and a caller
+    without one gets a 401 and nothing is stored. The escrowed
+    identity is written once: a request that sends a different one is
+    refused whole.
 
     Args:
         body (RegistrationFinishRequest):
@@ -155,8 +161,11 @@ async def asyncio_detailed(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs. The escrowed identity is written once: a
-    request that sends a different one is refused whole.
+    caller keeps theirs. Adding to an existing account needs a session
+    issued by a passkey login in the last five minutes, and a caller
+    without one gets a 401 and nothing is stored. The escrowed
+    identity is written once: a request that sends a different one is
+    refused whole.
 
     Args:
         body (RegistrationFinishRequest):
@@ -189,8 +198,11 @@ async def asyncio(
     credential. The first successful call (no admin account yet)
     creates the account; every later call adds another credential to
     it. A caller without a valid session gets a new one; a signed-in
-    caller keeps theirs. The escrowed identity is written once: a
-    request that sends a different one is refused whole.
+    caller keeps theirs. Adding to an existing account needs a session
+    issued by a passkey login in the last five minutes, and a caller
+    without one gets a 401 and nothing is stored. The escrowed
+    identity is written once: a request that sends a different one is
+    refused whole.
 
     Args:
         body (RegistrationFinishRequest):
