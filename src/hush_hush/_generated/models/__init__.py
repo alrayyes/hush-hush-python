@@ -43,6 +43,10 @@ from .query_audit_log_order import QueryAuditLogOrder
 from .query_audit_log_sort import QueryAuditLogSort
 from .ready import Ready
 from .ready_status import ReadyStatus
+from .recover_begin_response import RecoverBeginResponse
+from .recover_prove_request import RecoverProveRequest
+from .recover_prove_response import RecoverProveResponse
+from .recover_prove_response_options import RecoverProveResponseOptions
 from .registration_finish_request import RegistrationFinishRequest
 from .registration_finish_request_credential import RegistrationFinishRequestCredential
 from .registration_options import RegistrationOptions
@@ -98,6 +102,10 @@ __all__ = (
     "QueryAuditLogSort",
     "Ready",
     "ReadyStatus",
+    "RecoverBeginResponse",
+    "RecoverProveRequest",
+    "RecoverProveResponse",
+    "RecoverProveResponseOptions",
     "RegistrationFinishRequest",
     "RegistrationFinishRequestCredential",
     "RegistrationOptions",
