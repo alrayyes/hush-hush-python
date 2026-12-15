@@ -40,6 +40,18 @@ class RegistrationFinishRequest:
             recovery phrase, sent only on the account's first-ever
             registration. The server never sees the phrase itself, only
             this already-wrapped copy.
+        recovery_verifier (str | Unset): The base64 Ed25519 public key the browser derived from the
+            recovery phrase. The server stores it to check later recovery
+            signatures, and never sees the phrase or its private half. Sent
+            with `recovery_signature` and `recovery_wrapped_identity`, on the
+            account's first-ever registration only.
+        recovery_signature (str | Unset): The base64 signature the verifier makes over this registration:
+            the label `register-escrow-v1`, the registration challenge, and a
+            hash of `public_key`, `recovery_wrapped_identity` and
+            `recovery_verifier`, each length-prefixed. A request with one of
+            `recovery_verifier` and `recovery_signature` but not the other,
+            or a signature that doesn't check, is refused with a 400 and
+            stores nothing.
     """
 
     credential: RegistrationFinishRequestCredential
@@ -47,6 +59,8 @@ class RegistrationFinishRequest:
     wrapped_identity: str | Unset = UNSET
     public_key: str | Unset = UNSET
     recovery_wrapped_identity: str | Unset = UNSET
+    recovery_verifier: str | Unset = UNSET
+    recovery_signature: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,6 +73,10 @@ class RegistrationFinishRequest:
         public_key = self.public_key
 
         recovery_wrapped_identity = self.recovery_wrapped_identity
+
+        recovery_verifier = self.recovery_verifier
+
+        recovery_signature = self.recovery_signature
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -75,6 +93,10 @@ class RegistrationFinishRequest:
             field_dict["public_key"] = public_key
         if recovery_wrapped_identity is not UNSET:
             field_dict["recovery_wrapped_identity"] = recovery_wrapped_identity
+        if recovery_verifier is not UNSET:
+            field_dict["recovery_verifier"] = recovery_verifier
+        if recovery_signature is not UNSET:
+            field_dict["recovery_signature"] = recovery_signature
 
         return field_dict
 
@@ -95,12 +117,18 @@ class RegistrationFinishRequest:
 
         recovery_wrapped_identity = d.pop("recovery_wrapped_identity", UNSET)
 
+        recovery_verifier = d.pop("recovery_verifier", UNSET)
+
+        recovery_signature = d.pop("recovery_signature", UNSET)
+
         registration_finish_request = cls(
             credential=credential,
             nickname=nickname,
             wrapped_identity=wrapped_identity,
             public_key=public_key,
             recovery_wrapped_identity=recovery_wrapped_identity,
+            recovery_verifier=recovery_verifier,
+            recovery_signature=recovery_signature,
         )
 
         registration_finish_request.additional_properties = d
