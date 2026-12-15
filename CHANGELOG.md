@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.20](https://github.com/alrayyes/hush-hush-python/compare/v5.0.19...v5.0.20) (2026-12-15)
+
+
+### Bug Fixes
+
+* regenerate client from updated hush-hush spec ([#398](https://github.com/alrayyes/hush-hush-python/issues/398)) ([64eaec3](https://github.com/alrayyes/hush-hush-python/commit/64eaec39ef313e790870a0067294cf411b667fdb))
+
 ## [5.0.19](https://github.com/alrayyes/hush-hush-python/compare/v5.0.18...v5.0.19) (2026-12-15)
 
 
