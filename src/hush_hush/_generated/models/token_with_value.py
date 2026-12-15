@@ -39,11 +39,16 @@ class TokenWithValue:
             reads a response from an older one.
         allowed_actions (list[TokenAllowedActionsItem] | Unset): What may be done to the token in its current state:
             `rotate` and
-            `revoke` while it is `active`, only `purge` once it is `expired` or
+            `revoke` while it is `active`, plus `extend` while it is short of
+            its limit (`extendable_until`), only `purge` once it is `expired` or
             `revoked`. The endpoints enforce the same rule themselves - a purge
             of an active token is still a 409 - so a client that acts on a stale
             view gets the server's answer. Hiding a button is cosmetic; this is
             what to show.
+        extendable_until (datetime.datetime | Unset): The latest `expires_at` this token can be given: 365 days after
+            its
+            current secret was issued. Rotating it restarts the count. Read-only,
+            and absent for a token that is no longer active.
     """
 
     id: str
@@ -56,6 +61,7 @@ class TokenWithValue:
     last_used_at: datetime.datetime | Unset = UNSET
     status: TokenStatus | Unset = UNSET
     allowed_actions: list[TokenAllowedActionsItem] | Unset = UNSET
+    extendable_until: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -90,6 +96,10 @@ class TokenWithValue:
                 )
                 allowed_actions.append(componentsschemas_token_allowed_actions_item)
 
+        extendable_until: str | Unset = UNSET
+        if not isinstance(self.extendable_until, Unset):
+            extendable_until = self.extendable_until.isoformat()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -110,6 +120,8 @@ class TokenWithValue:
             field_dict["status"] = status
         if allowed_actions is not UNSET:
             field_dict["allowed_actions"] = allowed_actions
+        if extendable_until is not UNSET:
+            field_dict["extendable_until"] = extendable_until
 
         return field_dict
 
@@ -152,6 +164,13 @@ class TokenWithValue:
 
                 allowed_actions.append(componentsschemas_token_allowed_actions_item)
 
+        _extendable_until = d.pop("extendable_until", UNSET)
+        extendable_until: datetime.datetime | Unset
+        if isinstance(_extendable_until, Unset):
+            extendable_until = UNSET
+        else:
+            extendable_until = datetime.datetime.fromisoformat(_extendable_until)
+
         token_with_value = cls(
             id=id,
             description=description,
@@ -163,6 +182,7 @@ class TokenWithValue:
             last_used_at=last_used_at,
             status=status,
             allowed_actions=allowed_actions,
+            extendable_until=extendable_until,
         )
 
         token_with_value.additional_properties = d
