@@ -7,6 +7,11 @@ class AuditLogEntryAction(StrEnum):
     CREATE = "create"
     DELETE = "delete"
     READ = "read"
+    TOKEN_CREATE = "token_create"
+    TOKEN_EXTEND = "token_extend"
+    TOKEN_PURGE = "token_purge"
+    TOKEN_REVOKE = "token_revoke"
+    TOKEN_ROTATE = "token_rotate"
     UPDATE = "update"
 
     def __str__(self) -> str:
