@@ -93,9 +93,17 @@ def sync_detailed(
      Finishes a replacement. Nothing is stored unless the passkey's
     user-verified assertion is valid, the ceremony belongs to this session
     and the new verifier's signature checks. The signature is over
-    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp("") || lp("") || lp(blob)))`.
-    The blob, verifier and creation date change in one write, and the old
-    phrase stops working at that moment.
+    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp(public_key) || lp(wrapped_identity) ||
+    lp(blob)))`,
+    where the first two fields are empty for an account that already has
+    an identity. An account with none sends `public_key` and, if its
+    passkey has PRF, `wrapped_identity`, and they are stored with the
+    phrase in one write; one without `public_key`, or with one that is not
+    an age recipient, is a 400. The blob, verifier and creation date change in one write, and the old
+    phrase
+    stops working at that moment. An account that already has an identity
+    and gets a `public_key` answers 409 and writes nothing. Each
+    replacement writes one `recovery_phrase_replaced` audit entry.
 
     Args:
         x_csrf_token (str):
@@ -132,9 +140,17 @@ def sync(
      Finishes a replacement. Nothing is stored unless the passkey's
     user-verified assertion is valid, the ceremony belongs to this session
     and the new verifier's signature checks. The signature is over
-    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp("") || lp("") || lp(blob)))`.
-    The blob, verifier and creation date change in one write, and the old
-    phrase stops working at that moment.
+    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp(public_key) || lp(wrapped_identity) ||
+    lp(blob)))`,
+    where the first two fields are empty for an account that already has
+    an identity. An account with none sends `public_key` and, if its
+    passkey has PRF, `wrapped_identity`, and they are stored with the
+    phrase in one write; one without `public_key`, or with one that is not
+    an age recipient, is a 400. The blob, verifier and creation date change in one write, and the old
+    phrase
+    stops working at that moment. An account that already has an identity
+    and gets a `public_key` answers 409 and writes nothing. Each
+    replacement writes one `recovery_phrase_replaced` audit entry.
 
     Args:
         x_csrf_token (str):
@@ -166,9 +182,17 @@ async def asyncio_detailed(
      Finishes a replacement. Nothing is stored unless the passkey's
     user-verified assertion is valid, the ceremony belongs to this session
     and the new verifier's signature checks. The signature is over
-    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp("") || lp("") || lp(blob)))`.
-    The blob, verifier and creation date change in one write, and the old
-    phrase stops working at that moment.
+    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp(public_key) || lp(wrapped_identity) ||
+    lp(blob)))`,
+    where the first two fields are empty for an account that already has
+    an identity. An account with none sends `public_key` and, if its
+    passkey has PRF, `wrapped_identity`, and they are stored with the
+    phrase in one write; one without `public_key`, or with one that is not
+    an age recipient, is a 400. The blob, verifier and creation date change in one write, and the old
+    phrase
+    stops working at that moment. An account that already has an identity
+    and gets a `public_key` answers 409 and writes nothing. Each
+    replacement writes one `recovery_phrase_replaced` audit entry.
 
     Args:
         x_csrf_token (str):
@@ -203,9 +227,17 @@ async def asyncio(
      Finishes a replacement. Nothing is stored unless the passkey's
     user-verified assertion is valid, the ceremony belongs to this session
     and the new verifier's signature checks. The signature is over
-    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp("") || lp("") || lp(blob)))`.
-    The blob, verifier and creation date change in one write, and the old
-    phrase stops working at that moment.
+    `lp("phrase-replace-v1") || lp(nonce) || lp(SHA-256(lp(public_key) || lp(wrapped_identity) ||
+    lp(blob)))`,
+    where the first two fields are empty for an account that already has
+    an identity. An account with none sends `public_key` and, if its
+    passkey has PRF, `wrapped_identity`, and they are stored with the
+    phrase in one write; one without `public_key`, or with one that is not
+    an age recipient, is a 400. The blob, verifier and creation date change in one write, and the old
+    phrase
+    stops working at that moment. An account that already has an identity
+    and gets a `public_key` answers 409 and writes nothing. Each
+    replacement writes one `recovery_phrase_replaced` audit entry.
 
     Args:
         x_csrf_token (str):
