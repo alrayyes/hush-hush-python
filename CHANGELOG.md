@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.0](https://github.com/alrayyes/hush-hush-python/compare/v5.0.20...v5.1.0) (2026-12-16)
+
+
+### Features
+
+* **auditlog:** filter by action and not_action ([#402](https://github.com/alrayyes/hush-hush-python/issues/402)) ([aa3dbe4](https://github.com/alrayyes/hush-hush-python/commit/aa3dbe48de843f2b603f0a3b3c790aca5ebdf6ec))
+
 ## [5.0.20](https://github.com/alrayyes/hush-hush-python/compare/v5.0.19...v5.0.20) (2026-12-15)
 
 
