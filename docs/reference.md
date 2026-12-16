@@ -20,4 +20,4 @@ real page instead of rendering as plain text.
 
 ::: hush_hush.AuditLogEntry
 
-::: hush_hush.AuditLogEntryAction
+::: hush_hush.AuditAction
