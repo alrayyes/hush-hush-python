@@ -20,7 +20,7 @@ Requires Python 3.11 or newer.
 ## Quickstart
 
 ```python
-from hush_hush import Client
+from hush_hush import AuditAction, Client
 
 client = Client("https://hush-hush.example.com", api_key="your-api-key")  # or set HUSH_HUSH_API_KEY
 
@@ -41,6 +41,10 @@ while page:
     for entry in page:
         print(entry.action, entry.object_id, entry.timestamp)
     page = client.query_audit_log(order="desc", limit=500, before=page[-1].id)
+
+# Keep or drop entries by action. not_action=[AuditAction.READ] is everything
+# except reads; with both given, an entry must match action and not not_action.
+writes = client.query_audit_log(not_action=[AuditAction.READ])
 ```
 
 `AsyncClient` offers the same methods (`await client.get_object(...)`) for
