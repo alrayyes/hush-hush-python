@@ -10,7 +10,7 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.audit_log_entry_action import AuditLogEntryAction
+from ..models.audit_action import AuditAction
 from ..models.audit_log_entry_actor_type import AuditLogEntryActorType
 from ..types import UNSET, Unset
 
@@ -31,7 +31,7 @@ class AuditLogEntry:
             object's internal id is a separate, opaque value never exposed to
             or accepted from a caller (specs/secret-objects/spec.md's
             "Internal id decoupled from user-facing slug" requirement).
-        action (AuditLogEntryAction): What happened. `create`, `read`, `update` and `delete` are about a
+        action (AuditAction): What happened. `create`, `read`, `update` and `delete` are about a
             secret object. The `token_` actions are about a token, and then
             `object_id` is the token's id and never its secret. The `recovery_`
             actions are about the owner's recovery phrase, and then `object_id`
@@ -55,7 +55,7 @@ class AuditLogEntry:
 
     id: int
     object_id: str
-    action: AuditLogEntryAction
+    action: AuditAction
     timestamp: datetime.datetime
     ip: str
     variant_id: UUID | Unset = UNSET
@@ -116,7 +116,7 @@ class AuditLogEntry:
 
         object_id = d.pop("object_id")
 
-        action = AuditLogEntryAction(d.pop("action"))
+        action = AuditAction(d.pop("action"))
 
         timestamp = datetime.datetime.fromisoformat(d.pop("timestamp"))
 

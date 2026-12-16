@@ -4,9 +4,9 @@
 
 from .actor import Actor
 from .add_consumer_request import AddConsumerRequest
+from .audit_action import AuditAction
 from .audit_actor_option import AuditActorOption
 from .audit_log_entry import AuditLogEntry
-from .audit_log_entry_action import AuditLogEntryAction
 from .audit_log_entry_actor_type import AuditLogEntryActorType
 from .audit_log_filter_options import AuditLogFilterOptions
 from .auth_status import AuthStatus
@@ -65,9 +65,9 @@ from .used_by import UsedBy
 __all__ = (
     "Actor",
     "AddConsumerRequest",
+    "AuditAction",
     "AuditActorOption",
     "AuditLogEntry",
-    "AuditLogEntryAction",
     "AuditLogEntryActorType",
     "AuditLogFilterOptions",
     "AuthStatus",
