@@ -8,6 +8,7 @@ import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.audit_action import AuditAction
 from ...models.audit_log_entry import AuditLogEntry
 from ...models.error import Error
 from ...models.query_audit_log_order import QueryAuditLogOrder
@@ -20,6 +21,8 @@ def _get_kwargs(
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
+    action: list[AuditAction] | Unset = UNSET,
+    not_action: list[AuditAction] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
@@ -37,6 +40,24 @@ def _get_kwargs(
     params["caller"] = caller
 
     params["actor"] = actor
+
+    json_action: list[str] | Unset = UNSET
+    if not isinstance(action, Unset):
+        json_action = []
+        for action_item_data in action:
+            action_item = action_item_data.value
+            json_action.append(action_item)
+
+    params["action"] = json_action
+
+    json_not_action: list[str] | Unset = UNSET
+    if not isinstance(not_action, Unset):
+        json_not_action = []
+        for not_action_item_data in not_action:
+            not_action_item = not_action_item_data.value
+            json_not_action.append(not_action_item)
+
+    params["not_action"] = json_not_action
 
     json_from_: str | Unset = UNSET
     if not isinstance(from_, Unset):
@@ -130,6 +151,8 @@ def sync_detailed(
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
+    action: list[AuditAction] | Unset = UNSET,
+    not_action: list[AuditAction] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
@@ -161,6 +184,8 @@ def sync_detailed(
             "Internal id decoupled from user-facing slug" requirement).
         caller (str | Unset):
         actor (str | Unset):
+        action (list[AuditAction] | Unset):
+        not_action (list[AuditAction] | Unset):
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         after (int | Unset):
@@ -182,6 +207,8 @@ def sync_detailed(
         object_id=object_id,
         caller=caller,
         actor=actor,
+        action=action,
+        not_action=not_action,
         from_=from_,
         to=to,
         after=after,
@@ -205,6 +232,8 @@ def sync(
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
+    action: list[AuditAction] | Unset = UNSET,
+    not_action: list[AuditAction] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
@@ -236,6 +265,8 @@ def sync(
             "Internal id decoupled from user-facing slug" requirement).
         caller (str | Unset):
         actor (str | Unset):
+        action (list[AuditAction] | Unset):
+        not_action (list[AuditAction] | Unset):
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         after (int | Unset):
@@ -258,6 +289,8 @@ def sync(
         object_id=object_id,
         caller=caller,
         actor=actor,
+        action=action,
+        not_action=not_action,
         from_=from_,
         to=to,
         after=after,
@@ -275,6 +308,8 @@ async def asyncio_detailed(
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
+    action: list[AuditAction] | Unset = UNSET,
+    not_action: list[AuditAction] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
@@ -306,6 +341,8 @@ async def asyncio_detailed(
             "Internal id decoupled from user-facing slug" requirement).
         caller (str | Unset):
         actor (str | Unset):
+        action (list[AuditAction] | Unset):
+        not_action (list[AuditAction] | Unset):
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         after (int | Unset):
@@ -327,6 +364,8 @@ async def asyncio_detailed(
         object_id=object_id,
         caller=caller,
         actor=actor,
+        action=action,
+        not_action=not_action,
         from_=from_,
         to=to,
         after=after,
@@ -348,6 +387,8 @@ async def asyncio(
     object_id: str | Unset = UNSET,
     caller: str | Unset = UNSET,
     actor: str | Unset = UNSET,
+    action: list[AuditAction] | Unset = UNSET,
+    not_action: list[AuditAction] | Unset = UNSET,
     from_: datetime.datetime | Unset = UNSET,
     to: datetime.datetime | Unset = UNSET,
     after: int | Unset = UNSET,
@@ -379,6 +420,8 @@ async def asyncio(
             "Internal id decoupled from user-facing slug" requirement).
         caller (str | Unset):
         actor (str | Unset):
+        action (list[AuditAction] | Unset):
+        not_action (list[AuditAction] | Unset):
         from_ (datetime.datetime | Unset):
         to (datetime.datetime | Unset):
         after (int | Unset):
@@ -402,6 +445,8 @@ async def asyncio(
             object_id=object_id,
             caller=caller,
             actor=actor,
+            action=action,
+            not_action=not_action,
             from_=from_,
             to=to,
             after=after,

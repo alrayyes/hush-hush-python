@@ -1,7 +1,7 @@
 import json
 from urllib.parse import parse_qs
 
-from hush_hush import AsyncClient, Client
+from hush_hush import AsyncClient, AuditAction, Client
 
 
 def test_query_audit_log_filters(make_server):
@@ -131,3 +131,45 @@ async def test_async_query_audit_log_sends_the_api_key(make_server):
     server = make_server(_auth_handler(got))
     await AsyncClient(server.base_url, api_key="a-token").query_audit_log()
     assert got["value"] == "Bearer a-token"
+
+
+def test_query_audit_log_sends_action_and_not_action_repeated(make_server):
+    got_query = {}
+
+    def handler(req):
+        got_query["value"] = req.path.split("?", 1)[1] if "?" in req.path else ""
+        req.send_json(200, b"[]")
+
+    server = make_server(handler)
+    client = Client(server.base_url)
+    client.query_audit_log(action=[AuditAction.CREATE, "update"], not_action=[AuditAction.READ])
+    query = parse_qs(got_query["value"])
+    assert query["action"] == ["create", "update"]
+    assert query["not_action"] == ["read"]
+
+
+async def test_async_query_audit_log_sends_action_and_not_action_repeated(make_server):
+    got_query = {}
+    client = AsyncClient(make_server(_audit_handler(got_query)).base_url)
+
+    await client.query_audit_log(action=["create", "update"], not_action=[AuditAction.READ])
+
+    query = parse_qs(got_query["value"])
+    assert query["action"] == ["create", "update"]
+    assert query["not_action"] == ["read"]
+
+
+def test_query_audit_log_omits_action_filters_when_unset(make_server):
+    got_query = {}
+
+    def handler(req):
+        got_query["value"] = req.path.split("?", 1)[1] if "?" in req.path else ""
+        req.send_json(200, b"[]")
+
+    server = make_server(handler)
+    client = Client(server.base_url)
+    for kwargs in ({}, {"action": [], "not_action": None}, {"action": None, "not_action": []}):
+        client.query_audit_log(**kwargs)
+        query = parse_qs(got_query["value"])
+        assert "action" not in query
+        assert "not_action" not in query

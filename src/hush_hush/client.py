@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import os
+from collections.abc import Sequence
 from datetime import datetime
 from typing import Literal
 
@@ -18,6 +19,7 @@ from ._generated.api.objects import get_object_used_by as _get_object_used_by
 from ._generated.api.objects import update_object as _update_object
 from ._generated.client import AuthenticatedClient as _AuthenticatedClient
 from ._generated.client import Client as _GeneratedClient
+from ._generated.models.audit_action import AuditAction
 from ._generated.models.audit_log_entry import AuditLogEntry
 from ._generated.models.create_object_request import CreateObjectRequest as _CreateObjectRequestBody
 from ._generated.models.health import Health
@@ -265,6 +267,8 @@ class Client:
         after: int | None = None,
         before: int | None = None,
         cursor: int | None = None,
+        action: Sequence[AuditAction] | None = None,
+        not_action: Sequence[AuditAction] | None = None,
     ) -> list[AuditLogEntry]:
         """Queries the audit log — every create, read, update, and delete
         call is recorded here. Needs a write token (``api_key``). Filters
@@ -292,6 +296,12 @@ class Client:
             before: Restrict to entries whose id is less than this.
             cursor: With ``sort``, return the entries that follow the entry
                 with this id.
+            action: Keep only entries with one of these actions.
+            not_action: Drop entries with any of these actions.
+                ``not_action=[AuditAction.READ]`` is everything except
+                reads. With both given, an entry must match ``action`` and
+                not match ``not_action``, so naming one action in both gives
+                an empty result, not an error.
 
         Returns:
             One page of matching audit log entries, in the requested order.
@@ -312,6 +322,8 @@ class Client:
             after=UNSET if after is None else after,
             before=UNSET if before is None else before,
             cursor=UNSET if cursor is None else cursor,
+            action=[AuditAction(a) for a in action] if action else UNSET,
+            not_action=[AuditAction(a) for a in not_action] if not_action else UNSET,
         )
         _raise_for_status(response, 200)
         assert isinstance(response.parsed, list)
@@ -420,6 +432,8 @@ class AsyncClient:
         after: int | None = None,
         before: int | None = None,
         cursor: int | None = None,
+        action: Sequence[AuditAction] | None = None,
+        not_action: Sequence[AuditAction] | None = None,
     ) -> list[AuditLogEntry]:
         """See [Client.query_audit_log][hush_hush.Client.query_audit_log]."""
         response = await _query_audit_log.asyncio_detailed(
@@ -435,6 +449,8 @@ class AsyncClient:
             after=UNSET if after is None else after,
             before=UNSET if before is None else before,
             cursor=UNSET if cursor is None else cursor,
+            action=[AuditAction(a) for a in action] if action else UNSET,
+            not_action=[AuditAction(a) for a in not_action] if not_action else UNSET,
         )
         _raise_for_status(response, 200)
         assert isinstance(response.parsed, list)

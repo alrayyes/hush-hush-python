@@ -3,7 +3,7 @@
 from enum import StrEnum
 
 
-class AuditLogEntryAction(StrEnum):
+class AuditAction(StrEnum):
     CREATE = "create"
     DELETE = "delete"
     READ = "read"

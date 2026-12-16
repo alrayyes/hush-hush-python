@@ -41,5 +41,9 @@ def test_query_audit_log(client):
     client.query_audit_log()
 
 
+def test_query_audit_log_by_action(client):
+    client.query_audit_log(action=["create", "update"], not_action=["read"])
+
+
 def test_query_audit_log_newest_first(client):
     client.query_audit_log(order="desc")
