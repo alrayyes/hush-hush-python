@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.0.0](https://github.com/alrayyes/hush-hush-python/compare/v5.1.1...v6.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* Client.health(), AsyncClient.health() and the Health model are removed.
+
+### Features
+
+* generate from the filtered sdk spec ([#407](https://github.com/alrayyes/hush-hush-python/issues/407)) ([ec67be9](https://github.com/alrayyes/hush-hush-python/commit/ec67be92240cb5c7d5214375f068c8edffd0d076))
+
 ## [5.1.1](https://github.com/alrayyes/hush-hush-python/compare/v5.1.0...v5.1.1) (2026-12-17)
 
 
