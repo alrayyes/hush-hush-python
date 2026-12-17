@@ -25,10 +25,6 @@ def client():
     return Client(base_url, api_key="prism-does-not-check-this")
 
 
-def test_health(client):
-    client.health()
-
-
 def test_create_get_delete_object(client):
     client.create_object(
         "contract-test-object", b"sealed-value", caller="hush-hush-python-contract-test"

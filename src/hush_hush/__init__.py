@@ -2,7 +2,6 @@
 
 from ._generated.models.audit_action import AuditAction
 from ._generated.models.audit_log_entry import AuditLogEntry
-from ._generated.models.health import Health
 from ._generated.models.object_metadata import ObjectMetadata
 from ._generated.models.used_by import UsedBy
 from .client import (
@@ -23,7 +22,6 @@ __all__ = [
     "AuditLogEntry",
     "AuditLogEntryAction",
     "Client",
-    "Health",
     "ObjectMetadata",
     "UsedBy",
 ]
