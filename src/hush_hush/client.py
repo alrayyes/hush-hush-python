@@ -11,7 +11,6 @@ from typing import Literal
 import httpx2
 
 from ._generated.api.audit_log import query_audit_log as _query_audit_log
-from ._generated.api.health import health as _health
 from ._generated.api.objects import create_object as _create_object
 from ._generated.api.objects import delete_object as _delete_object
 from ._generated.api.objects import get_object as _get_object
@@ -22,7 +21,6 @@ from ._generated.client import Client as _GeneratedClient
 from ._generated.models.audit_action import AuditAction
 from ._generated.models.audit_log_entry import AuditLogEntry
 from ._generated.models.create_object_request import CreateObjectRequest as _CreateObjectRequestBody
-from ._generated.models.health import Health
 from ._generated.models.object_metadata import ObjectMetadata
 from ._generated.models.query_audit_log_order import QueryAuditLogOrder
 from ._generated.models.query_audit_log_sort import QueryAuditLogSort
@@ -46,7 +44,6 @@ __all__ = [
     "AsyncClient",
     "AuditLogEntry",
     "Client",
-    "Health",
     "ObjectMetadata",
     "UsedBy",
 ]
@@ -71,7 +68,7 @@ class Client:
     A single instance handles both read and write calls. Writes
     (create/update/delete) and the audit log need a write token. Get and
     used-by need a write token or a consumer read token for a consumer in the
-    object's used_by. Health works without a credential.
+    object's used_by.
 
     Args:
         base_url: Base URL of the hush-hush instance to call, e.g.
@@ -107,20 +104,6 @@ class Client:
             self._client = _GeneratedClient(
                 base_url=base_url, timeout=httpx2.Timeout(timeout), httpx_args=httpx_args
             )
-
-    def health(self) -> Health:
-        """Checks whether hush-hush is up. Needs no credential.
-
-        Returns:
-            The server's health status.
-
-        Raises:
-            APIError: If the server responds with anything other than 200.
-        """
-        response = _health.sync_detailed(client=self._client)
-        _raise_for_status(response, 200)
-        assert isinstance(response.parsed, Health)
-        return response.parsed
 
     def create_object(
         self,
@@ -357,13 +340,6 @@ class AsyncClient:
             self._client = _GeneratedClient(
                 base_url=base_url, timeout=httpx2.Timeout(timeout), httpx_args=httpx_args
             )
-
-    async def health(self) -> Health:
-        """See [Client.health][hush_hush.Client.health]."""
-        response = await _health.asyncio_detailed(client=self._client)
-        _raise_for_status(response, 200)
-        assert isinstance(response.parsed, Health)
-        return response.parsed
 
     async def create_object(
         self,

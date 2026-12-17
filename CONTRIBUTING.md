@@ -63,7 +63,7 @@ doesn't depend on the `hush-hush-sdk` planning repo being reachable.
 ## The spec
 
 `hush-hush/` is the whole hush-hush repo, pinned in as a git submodule — not
-owned by this repo, and here only for its spec-first `hush-hush/api/openapi.yaml`.
+owned by this repo, and here only for its spec-first `hush-hush/api/openapi.sdk.yaml`.
 Don't edit anything under it; a spec change belongs in hush-hush, and this
 repo picks it up on the next scheduled regeneration
 (`.github/workflows/codegen.yml`).

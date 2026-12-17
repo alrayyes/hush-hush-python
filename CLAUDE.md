@@ -16,7 +16,7 @@ specific to this repo.
   file it writes, which is what `codegen-drift` in CI actually checks.
 - **`hush-hush/` is the whole hush-hush repo, pulled in as a git
   submodule** pinned to one of its commits, only for its
-  `hush-hush/api/openapi.yaml` — not this repo's own spec. Clone with
+  `hush-hush/api/openapi.sdk.yaml` — not this repo's own spec. Clone with
   `--recurse-submodules`. A spec change belongs in hush-hush; this repo
   picks it up on the next scheduled regeneration.
 - **`uv`, not Poetry.** Corrected during implementation after checking the
