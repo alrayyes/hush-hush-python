@@ -107,6 +107,7 @@ jobs:
           uv run coverage html -d htmlcov
           mkdir -p reports/tests reports/coverage
           cp junit.xml reports/tests/junit.xml
+          python3 scripts/tests-index.py reports/tests
           cp -r htmlcov/. reports/coverage/
           cp coverage.xml lcov.info reports/coverage/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
