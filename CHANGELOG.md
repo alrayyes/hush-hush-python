@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.2](https://github.com/alrayyes/hush-hush-python/compare/v6.0.1...v6.0.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **build:** write the sdist in pax tar format ([#421](https://github.com/alrayyes/hush-hush-python/issues/421)) ([decc6ce](https://github.com/alrayyes/hush-hush-python/commit/decc6cecfc98814a87162be8a1c5cd9018c014ce)), refs [#420](https://github.com/alrayyes/hush-hush-python/issues/420)
+
 ## [6.0.1](https://github.com/alrayyes/hush-hush-python/compare/v6.0.0...v6.0.1) (2026-12-22)
 
 
