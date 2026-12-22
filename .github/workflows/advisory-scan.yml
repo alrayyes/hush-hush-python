@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  UV_VERSION: "0.12.7"
+  UV_VERSION: "0.14.0"
 
 jobs:
   scan:
