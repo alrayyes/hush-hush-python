@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  UV_VERSION: "0.12.7"
+  UV_VERSION: "0.14.0"
 
 jobs:
   actionlint:
@@ -155,6 +155,7 @@ jobs:
         with:
           version: ${{ env.UV_VERSION }}
       - run: uv build
+      - run: python3 scripts/check-sdist-format.py dist/*.tar.gz
 
   # Proves the generated client wasn't hand-edited: regenerating from the
   # pinned submodule commit must produce a byte-identical tree. See
