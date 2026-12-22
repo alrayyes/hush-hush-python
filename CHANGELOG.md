@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.1](https://github.com/alrayyes/hush-hush-python/compare/v6.0.0...v6.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the python-dependencies group across 1 directory with 3 updates ([#413](https://github.com/alrayyes/hush-hush-python/issues/413)) ([99f9001](https://github.com/alrayyes/hush-hush-python/commit/99f9001fe9d364fcee4dfad889931a3b6d823463))
+* **deps-dev:** update uv-build requirement ([#416](https://github.com/alrayyes/hush-hush-python/issues/416)) ([0e0c64f](https://github.com/alrayyes/hush-hush-python/commit/0e0c64f4463906fbda66e7e7a5a4a8c8a4be2d1f))
+
 ## [6.0.0](https://github.com/alrayyes/hush-hush-python/compare/v5.1.1...v6.0.0) (2026-12-17)
 
 
