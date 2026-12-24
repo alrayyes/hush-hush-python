@@ -22,3 +22,4 @@ JSON
 YAML
 Markdown
 SDK
+vulture

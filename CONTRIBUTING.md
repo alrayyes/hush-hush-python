@@ -85,6 +85,19 @@ No pre-push hook runs the audit: it would fail every push the day an
 advisory lands on `main`, whatever the push changed. CI owns the gate. To
 check by hand, run `uv run --frozen pip-audit`.
 
+## Dead code
+
+ruff finds unused imports and variables, not a function nothing calls.
+[vulture](https://github.com/jendrikseipp/vulture) does: `uv run vulture`. It
+runs in CI only, over `src` and never `tests`, so code only a test calls
+still shows up. A finding never fails the build. A broken run does. Its settings
+are under `[tool.vulture]` in `pyproject.toml`.
+
+The findings that were there when the check arrived are in
+`vulture_whitelist.py`: false positives, public API and names not settled yet.
+Entries match by name, so one hides every unused name like it. Only remove
+entries.
+
 ## Commit messages
 
 [Conventional Commits](https://www.conventionalcommits.org/):
