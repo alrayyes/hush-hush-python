@@ -30,6 +30,7 @@ dev = [
   "pytest-asyncio==1.5.0",
   "pytest-cov==7.1.0",
   "ruff==0.17.8",
+  "vulture==2.16",
 ]
 docs = [ "mkdocs==1.6.1", "mkdocs-material==9.8.3", "mkdocstrings[python]==1.0.8" ]
 
@@ -53,13 +54,18 @@ lint.select = [
 lint.ignore = [
   "E501", # line too long (handled by the formatter)
 ]
-lint.per-file-ignores = { "tests/conftest.py" = [
+lint.per-file-ignores = { "vulture_whitelist.py" = [ "B018", "F821" ], "tests/conftest.py" = [
   "N815",
 ] }  # do_GET/do_POST/... names are BaseHTTPRequestHandler's API, not ours to rename
 # Explicit rather than relying on auto-detection: local and CI runs
 # disagreed on whether `hush_hush` counts as first-party, producing a
 # different import order in each and a lint failure only in one of them.
 lint.isort.known-first-party = [ "hush_hush" ]
+
+[tool.vulture]
+# Never tests/: a scanned test counts as a user and hides what only it calls.
+paths = [ "src", "vulture_whitelist.py" ]
+exclude = [ "*/_generated/*" ]
 
 [tool.pytest]
 ini_options.testpaths = [ "tests" ]

@@ -44,6 +44,10 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uvx pyproject-fmt@2.29.3 --keep-full-version --check pyproject.toml
+      # Report only: vulture exits 3 on findings, which passes. Anything else
+      # means it didn't run.
+      - name: vulture (report only)
+        run: uv run vulture || [ $? -eq 3 ]
 
   # Fails only on advisories this change adds over its base (rules/dependencies.md).
   # What is already on main is the scan's to track, in advisory-scan.yml. The check
