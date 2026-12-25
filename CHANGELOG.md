@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.4](https://github.com/alrayyes/hush-hush-python/compare/v6.0.3...v6.0.4) (2026-12-25)
+
+
+### Bug Fixes
+
+* declare attrs as a runtime dependency ([#437](https://github.com/alrayyes/hush-hush-python/issues/437)) ([9f7a809](https://github.com/alrayyes/hush-hush-python/commit/9f7a80949b565a2e99f439c9b052b6a6de37ffc2))
+
 ## [6.0.3](https://github.com/alrayyes/hush-hush-python/compare/v6.0.2...v6.0.3) (2026-12-25)
 
 
