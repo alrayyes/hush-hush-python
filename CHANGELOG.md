@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.3](https://github.com/alrayyes/hush-hush-python/compare/v6.0.2...v6.0.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** bump the python-dependencies group across 1 directory with 35 updates ([#432](https://github.com/alrayyes/hush-hush-python/issues/432)) ([97989e5](https://github.com/alrayyes/hush-hush-python/commit/97989e517bd4f92fb9582a6e9b651582724dbf31))
+* **deps:** bump the python-dependencies-major group across 1 directory with 3 updates ([#433](https://github.com/alrayyes/hush-hush-python/issues/433)) ([cc9cef9](https://github.com/alrayyes/hush-hush-python/commit/cc9cef935126b3c46ef33c0aa839535a6b5970de))
+
 ## [6.0.2](https://github.com/alrayyes/hush-hush-python/compare/v6.0.1...v6.0.2) (2026-12-22)
 
 
