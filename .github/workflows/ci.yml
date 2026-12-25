@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: ./scripts/hook-tool.sh actionlint
       # The wrapper the hooks run their images through, and the shellcheck image that lints it.
-      - run: ./scripts/test-hook-tool.sh && ./scripts/test-secret-scan.sh && ./scripts/test-spec-change.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/lint-commits.sh scripts/test-lint-commits.sh scripts/test-hook-tool.sh scripts/test-secret-scan.sh scripts/vale.sh scripts/lint-vale.sh scripts/lint-ltex.sh scripts/spec-change.sh scripts/test-spec-change.sh
+      - run: ./scripts/test-hook-tool.sh && ./scripts/test-secret-scan.sh && ./scripts/test-spec-change.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/lint-commits.sh scripts/test-lint-commits.sh scripts/test-hook-tool.sh scripts/test-secret-scan.sh scripts/vale.sh scripts/lint-vale.sh scripts/lint-ltex.sh scripts/spec-change.sh scripts/test-spec-change.sh scripts/test-clean-install.sh
 
   lint:
     runs-on: ubuntu-24.04
@@ -160,6 +160,8 @@ jobs:
           version: ${{ env.UV_VERSION }}
       - run: uv build
       - run: python3 scripts/check-sdist-format.py dist/*.tar.gz
+      # The wheel must import with its declared dependencies and nothing else.
+      - run: ./scripts/test-clean-install.sh
 
   # Proves the generated client wasn't hand-edited: regenerating from the
   # pinned submodule commit must produce a byte-identical tree. See

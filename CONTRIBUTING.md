@@ -40,6 +40,7 @@ a plain clone.
 uv run ruff format .        # the fixer; --check stays the check
 uv run ruff check .
 uv run pytest                # unit tests only; contract/pact need extra setup, see ci.yml
+./scripts/test-clean-install.sh # the wheel imports with its declared dependencies only
 ./scripts/generate.sh        # regenerate src/hush_hush/_generated from the pinned spec
 
 bun run format:check         # biome format, add --write to fix
