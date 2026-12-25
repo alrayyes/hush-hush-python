@@ -603,6 +603,7 @@ name = "hush-hush"
 version = "6.0.3"
 source = { editable = "." }
 dependencies = [
+    { name = "attrs" },
     { name = "httpx2" },
 ]
 
@@ -624,7 +625,10 @@ docs = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "httpx2", specifier = "==2.18.1" }]
+requires-dist = [
+    { name = "attrs", specifier = "==26.1.0" },
+    { name = "httpx2", specifier = "==2.18.1" },
+]
 
 [package.metadata.requires-dev]
 dev = [
