@@ -124,6 +124,11 @@ during initial development. `oasdiff`'s breaking-change classification is
 still surfaced on every regeneration pull request for after-the-fact review
 even though it doesn't gate the merge.
 
+Dependabot titles a transitive `uv` bump `fix:` even when only development
+tooling uses it. `dependabot-auto-merge` reads `uv.lock` before and after
+(`scripts/squash-subject.py`) and squashes those as `chore(deps-dev):`, so they
+don't cut a release. A bump that moves a shipped package stays `fix:`.
+
 [release-please](https://github.com/googleapis/release-please) reads the
 Conventional Commits on `main` and keeps a release pull request open with
 the next version and changelog entry; merging that one tags the release,
