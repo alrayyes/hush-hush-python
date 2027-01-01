@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.0.5](https://github.com/alrayyes/hush-hush-python/compare/v6.0.4...v6.0.5) (2027-01-01)
+
+
+### Bug Fixes
+
+* **ci:** merge Dependabot pull requests with RELEASE_TOKEN ([#442](https://github.com/alrayyes/hush-hush-python/issues/442)) ([59f6e1d](https://github.com/alrayyes/hush-hush-python/commit/59f6e1d5ad843072c6f5f0fc1a7cd831ac3e613f))
+* **deps:** bump the python-dependencies group across 1 directory with 4 updates ([#441](https://github.com/alrayyes/hush-hush-python/issues/441)) ([8865f80](https://github.com/alrayyes/hush-hush-python/commit/8865f803e1f707cbbc3a00876d1a0edf3fed2215))
+
 ## [6.0.4](https://github.com/alrayyes/hush-hush-python/compare/v6.0.3...v6.0.4) (2026-12-25)
 
 
